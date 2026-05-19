@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechMart — My Orders</title>
+  <link rel="stylesheet" href="/css/modern-tech.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .orders-layout { display: flex; margin: 20px 10%; gap: 16px; }
+    .orders-sidebar { width: 280px; background: #fff; border: 1px solid var(--fk-border); height: fit-content; }
+    .orders-main { flex: 1; }
+    .order-card { background: #fff; border: 1px solid var(--fk-border); padding: 24px; margin-bottom: 12px; display: flex; cursor: pointer; transition: box-shadow 0.2s; }
+    .order-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .order-img { width: 80px; height: 80px; object-fit: contain; margin-right: 24px; }
+    .status-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 8px; }
+    .status-delivered { background: var(--fk-green); }
+    .status-pending { background: var(--fk-coral); }
+  </style>
+</head>
+<body style="background: #f1f3f6;">
+
+<!-- ━━━ NAVBAR ━━━ -->
+<nav class="navbar-sticky" style="padding: 0 10%; justify-content: flex-start;">
+  <div class="logo" onclick="window.location='/'">
+    <i class="fas fa-bolt"></i> Tech<span>Mart</span>
+  </div>
+  <div class="search-container" style="margin-left:40px">
+    <input type="text" id="globalSearch" placeholder="Search for products, brands and more">
+    <div class="search-icon"><i class="fa fa-search"></i></div>
+  </div>
+</nav>
+
+<div class="orders-layout">
+  <aside class="orders-sidebar">
+    <div style="padding:20px; border-bottom:1px solid #f0f0f0; display:flex; align-items:center; gap:12px">
+        <i class="fas fa-user-circle fa-3x" style="color:var(--fk-blue)"></i>
+        <div><p style="font-size:12px">Hello,</p><p style="font-weight:700" id="userName">User</p></div>
+    </div>
+    <div style="padding:15px 20px; color:var(--fk-blue); font-weight:700; border-bottom:1px solid #f0f0f0"><i class="fas fa-folder"></i> MY ORDERS</div>
+    <div style="padding:15px 20px; cursor:pointer" onclick="window.location='/profile.html'"><i class="fas fa-user"></i> ACCOUNT SETTINGS</div>
+    <div style="padding:15px 20px; cursor:pointer" onclick="logout()"><i class="fas fa-power-off"></i> LOGOUT</div>
+  </aside>
+
+  <main class="orders-main" id="ordersList">
+    <!-- Orders injected by JS -->
+    <div style="background:#fff; padding:50px; text-align:center; border:1px solid var(--fk-border)">
+        <i class="fas fa-box-open fa-4x" style="color:#eee; margin-bottom:20px"></i>
+        <h3>No orders found</h3>
+        <p style="color:#878787">Looks like you haven't placed any orders yet.</p>
+    </div>
+  </main>
+</div>
+
+<script src="/js/image-fix.js"></script>
+<script>
+    async function initOrders() {
+        console.log('Initializing Orders Page...');
+        const token = localStorage.getItem('accessToken');
+        if (!token) { 
+            console.log('No token found, redirecting to login...');
+            window.location.href = '/login.html'; 
+            return; 
+        }
+        
+        const user = JSON.parse(localStorage.getItem('user') || '{}');
+        console.log('Logged in user:', user);
+        document.getElementById('userName').textContent = user.name;
+        
+        try {
+            console.log('Fetching orders from /api/orders/my-orders...');
+            const res = await fetch('/api/orders/my-orders', {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            console.log('Response Status:', res.status);
+            
+            const orders = await res.json();
+            console.log('Orders Received:', orders);
+            
+            const list = document.getElementById('ordersList');
+            if (orders && orders.length > 0) {
+                list.innerHTML = orders.map(o => `
+                    <div class="order-card" onclick="window.location='/order-tracking.html?id=${o.order_id}'">
+                        <img src="${o.image || 'https://picsum.photos/100/100'}" class="order-img">
+                        <div style="flex:1">
+                            <h4 style="font-size:14px; font-weight:400">${o.item_summary || 'Premium Tech Product'}</h4>
+                            <p style="color:#878787; font-size:12px; margin-top:4px">Order ID: #${o.order_id}</p>
+                        </div>
+                        <div style="width:120px; font-weight:700">₹${o.total_amount?.toLocaleString() || '0'}</div>
+                        <div style="width:180px; font-size:14px">
+                            <span class="status-dot ${o.status === 'Delivered' ? 'status-delivered' : 'status-pending'}"></span>
+                            ${o.status || 'Processing'}
+                            <p style="font-size:12px; color:#878787; margin-top:5px">Expected by Tomorrow</p>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                console.log('No orders found for this user.');
+                list.innerHTML = `
+                    <div style="background:#fff; padding:50px; text-align:center; border:1px solid var(--fk-border)">
+                        <i class="fas fa-box-open fa-4x" style="color:#eee; margin-bottom:20px"></i>
+                        <h3>No orders found</h3>
+                        <p style="color:#878787">Looks like you haven't placed any orders yet.</p>
+                    </div>
+                `;
+            }
+        } catch(e) { 
+            console.error('CRITICAL FETCH ERROR:', e);
+        }
+    }
+    function logout() { localStorage.clear(); window.location.href = '/'; }
+    document.addEventListener('DOMContentLoaded', initOrders);
+</script>
+</body>
+</html>

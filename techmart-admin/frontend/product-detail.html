@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechMart — Product Details</title>
+  <link rel="stylesheet" href="/css/modern-tech.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .pdp-container { display: flex; margin: 20px 10%; background: #fff; border: 1px solid var(--fk-border); padding: 30px; gap: 40px; }
+    .pdp-left { width: 40%; position: sticky; top: 90px; height: fit-content; }
+    .main-img-box { border: 1px solid #f0f0f0; padding: 20px; display: flex; align-items: center; justify-content: center; height: 450px; margin-bottom: 20px; }
+    .main-img-box img { max-height: 100%; max-width: 100%; object-fit: contain; }
+    
+    .pdp-actions { display: flex; gap: 12px; }
+    .pdp-btn { flex: 1; height: 56px; border: none; border-radius: 2px; font-size: 16px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn-cart { background: #ff9f00; color: #fff; }
+    .btn-buy { background: var(--fk-coral); color: #fff; }
+
+    .pdp-right { flex: 1; }
+    .pdp-brand { color: #878787; font-weight: 500; font-size: 14px; margin-bottom: 8px; }
+    .pdp-title { font-size: 24px; font-weight: 500; line-height: 1.4; margin-bottom: 12px; }
+    .pdp-price-row { display: flex; align-items: baseline; gap: 12px; margin: 20px 0; }
+    .pdp-price { font-size: 28px; font-weight: 700; }
+    .pdp-mrp { text-decoration: line-through; color: #878787; font-size: 16px; }
+    .pdp-discount { color: var(--fk-green); font-weight: 700; font-size: 16px; }
+    
+    .spec-table { width: 100%; border-collapse: collapse; margin-top: 30px; }
+    .spec-table td { padding: 12px; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+    .spec-label { color: #878787; width: 150px; }
+  </style>
+</head>
+<body>
+
+<!-- ━━━ TOP BAR ━━━ -->
+<div class="top-bar">
+  <div>Get App | <i class="fas fa-qrcode"></i></div>
+  <div class="marquee"><marquee>Free delivery on orders ₹999+ | New User? Get 10% OFF — Code: NEW10</marquee></div>
+  <div>Sell on TechMart</div>
+</div>
+
+<!-- ━━━ NAVBAR ━━━ -->
+<nav class="navbar-sticky">
+  <div class="logo" onclick="window.location='/'">
+    <i class="fas fa-bolt"></i> Tech<span>Mart</span>
+  </div>
+  <div class="search-container">
+    <input type="text" id="globalSearch" placeholder="Search for products, brands and more">
+    <div class="search-icon"><i class="fa fa-search"></i></div>
+  </div>
+  <div class="nav-btns">
+    <button class="login-btn" onclick="openLoginModal()">Login</button>
+    <div class="nav-link" onclick="window.location='/cart.html'">
+      <i class="fas fa-shopping-cart"></i> Cart
+      <span class="cart-badge" id="cartCount">0</span>
+    </div>
+  </div>
+</nav>
+
+<div class="pdp-container">
+  <!-- LEFT: IMAGES & BUTTONS -->
+  <div class="pdp-left">
+    <div class="main-img-box">
+        <img id="mainImg" src="" onerror="this.src='https://picsum.photos/400/400'">
+    </div>
+    <div class="pdp-actions">
+        <button class="pdp-btn btn-cart" onclick="addToCart()"><i class="fas fa-shopping-cart"></i> ADD TO CART</button>
+        <button class="pdp-btn btn-buy" onclick="buyNow()"><i class="fas fa-bolt"></i> BUY NOW</button>
+    </div>
+  </div>
+
+  <!-- RIGHT: DETAILS -->
+  <div class="pdp-right">
+    <p class="pdp-brand" id="productBrand">Loading...</p>
+    <h1 class="pdp-title" id="productTitle">Product Loading...</h1>
+    
+    <div style="display:flex; align-items:center; gap:10px">
+        <span style="background:var(--fk-green); color:#fff; font-size:12px; padding:2px 6px; border-radius:2px; font-weight:700" id="productRating">4.2 ★</span>
+        <span style="color:#878787; font-size:14px" id="reviewCount">1,240 Ratings & 150 Reviews</span>
+    </div>
+
+    <div class="pdp-price-row">
+        <span class="pdp-price" id="productPrice">₹0</span>
+        <span class="pdp-mrp" id="productOriginal">₹0</span>
+        <span class="pdp-discount" id="productDiscount">25% off</span>
+    </div>
+
+    <div style="margin:30px 0">
+        <h3 style="font-size:18px; margin-bottom:15px">Available Offers</h3>
+        <p style="font-size:14px; margin-bottom:8px"><i class="fas fa-tag" style="color:var(--fk-green)"></i> <span style="font-weight:700">Bank Offer</span> 10% instant discount on State Bank Credit Cards</p>
+        <p style="font-size:14px; margin-bottom:8px"><i class="fas fa-tag" style="color:var(--fk-green)"></i> <span style="font-weight:700">Bank Offer</span> 5% Cashback on TechMart Axis Bank Card</p>
+    </div>
+
+    <div style="margin-top:40px">
+        <h3 style="font-size:18px; border-bottom:1px solid #f0f0f0; padding-bottom:15px">Specifications</h3>
+        <table class="spec-table" id="specTable">
+            <!-- Populated by JS -->
+        </table>
+    </div>
+  </div>
+</div>
+
+<!-- ━━━ FOOTER ━━━ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><h4>ABOUT</h4><p>Contact Us</p><p>About Us</p></div>
+    <div class="footer-col"><h4>HELP</h4><p>Payments</p><p>Shipping</p></div>
+    <div class="footer-col"><h4>SOCIAL</h4><p>Facebook</p><p>Twitter</p></div>
+    <div class="footer-col"><h4>APP</h4><img src="https://rukminim2.flixcart.com/www/800/800/promos/10/03/2017/0122247b-1d70-4e5a-8b89-a9a3b2b4e5a7.png?q=90" width="100"></div>
+  </div>
+</footer>
+
+<script src="/js/shared.js"></script>
+<script src="/js/image-fix.js"></script>
+<script src="/js/pdp.js"></script>
+</body>
+</html>

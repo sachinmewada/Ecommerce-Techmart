@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechMart — India's Premium Tech Store</title>
+  <link rel="stylesheet" href="/css/modern-tech.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ━━━ TOP BAR ━━━ -->
+<div class="top-bar">
+  <div><a href="#" style="color:inherit">Get App</a> | <i class="fas fa-qrcode"></i></div>
+  <div class="marquee">
+    <marquee scrollamount="5">Free delivery on orders ₹999+ | New User? Get 10% OFF — Code: <span style="color:#fff;font-weight:700">NEW10</span></marquee>
+  </div>
+  <div><a href="/seller" style="color:inherit">Sell on TechMart</a></div>
+</div>
+
+<!-- ━━━ MAIN NAVBAR ━━━ -->
+<nav class="navbar-sticky">
+  <div class="logo" onclick="window.location='/'">
+    <i class="fas fa-bolt"></i> Tech<span>Mart</span>
+  </div>
+  
+  <div class="search-container">
+    <input type="text" id="globalSearch" placeholder="Search for products, brands and more">
+    <div class="search-icon"><i class="fa fa-search"></i></div>
+  </div>
+  
+  <div class="nav-btns">
+    <button class="login-btn" onclick="openLoginModal()">Login</button>
+    <span class="nav-link">Become a Seller</span>
+    <div class="nav-link">
+      More <i class="fas fa-chevron-down" style="font-size:10px"></i>
+    </div>
+    <div class="nav-link" onclick="window.location='/cart.html'">
+      <i class="fas fa-shopping-cart"></i> Cart
+      <span class="cart-badge" id="cartCount">0</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ━━━ CATEGORY NAV BAR ━━━ -->
+<div class="cat-nav-strip">
+  <div class="cat-nav-item active" onclick="filterCat('all')">For You</div>
+  <div class="cat-nav-item" onclick="filterCat('Electronics')">Electronics</div>
+  <div class="cat-nav-item" onclick="filterCat('Smartphones')">Mobiles</div>
+  <div class="cat-nav-item" onclick="filterCat('Laptops')">Laptops</div>
+  <div class="cat-nav-item" onclick="filterCat('TVs')">TVs</div>
+  <div class="cat-nav-item" onclick="filterCat('Cameras')">Cameras</div>
+  <div class="cat-nav-item" onclick="filterCat('Headphones')">Accessories</div>
+  <div class="cat-nav-item" onclick="filterCat('Smart Home')">Smart Home</div>
+  <div class="cat-nav-item" onclick="filterCat('Gaming')">Gaming</div>
+  <div class="cat-nav-item" style="color:var(--fk-coral)">Offers</div>
+</div>
+
+<!-- ━━━ HERO SECTION ━━━ -->
+<div class="hero-container">
+  <div class="hero-sidebar">
+    <div class="sidebar-item" onclick="filterCat('Smartphones')">Mobiles <i class="fas fa-chevron-right"></i></div>
+    <div class="sidebar-item" onclick="filterCat('Laptops')">Laptops <i class="fas fa-chevron-right"></i></div>
+    <div class="sidebar-item" onclick="filterCat('TVs')">Televisions <i class="fas fa-chevron-right"></i></div>
+    <div class="sidebar-item" onclick="filterCat('Gaming')">Gaming <i class="fas fa-chevron-right"></i></div>
+    <div class="sidebar-item" onclick="filterCat('Cameras')">Cameras <i class="fas fa-chevron-right"></i></div>
+    <div class="sidebar-item" onclick="filterCat('Headphones')">Audio <i class="fas fa-chevron-right"></i></div>
+  </div>
+
+  <div class="hero-slider" id="mainSlider">
+    <!-- Slides will be active via JS -->
+    <div class="slide active" style="background:#006d77; color:#fff;">
+        <div style="flex:1">
+            <p style="font-size:14px;opacity:0.8">Super Cooling Days</p>
+            <h2 style="font-size:40px;margin:10px 0">ACs from ₹24,999</h2>
+            <p>Samsung | LG | Blue Star</p>
+        </div>
+        <img src="/api/proxy-image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1593640408182-31c70c8268f5%3Fq%3D80%26w%3D800" style="border-radius:8px; width:400px; height:250px; object-fit:cover">
+    </div>
+  </div>
+
+  <div class="hero-ads">
+    <div class="ad-card" onclick="window.location='/products.html?cat=Smartphones'">
+        <p style="font-size:12px;font-weight:700">New Launch</p>
+        <h6 style="margin:5px 0">iPhone 16 Pro</h6>
+        <img src="/api/proxy-image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1511707171634-5f897ff02aa9%3Fq%3D80%26w%3D800" style="width:100%; height:120px; object-fit:contain">
+    </div>
+    <div class="ad-card" onclick="window.location='/products.html?cat=Laptops'">
+        <p style="font-size:12px;font-weight:700">Best Deal</p>
+        <h6 style="margin:5px 0">MacBook Air M3</h6>
+        <img src="/api/proxy-image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1517336714731-489689fd1ca8%3Fq%3D80%26w%3D800" style="width:100%; height:120px; object-fit:contain">
+    </div>
+  </div>
+</div>
+
+<!-- ━━━ DEALS OF THE DAY ━━━ -->
+<div class="deals-section">
+  <div class="section-header">
+    <div style="display:flex;align-items:center">
+        <h3 style="font-size:20px;font-weight:700"><i class="fas fa-clock" style="color:var(--fk-coral)"></i> Deals of the Day</h3>
+        <span class="timer-box" id="dealTimer">10:23:45</span>
+    </div>
+    <a href="/products.html" class="view-all-btn">VIEW ALL</a>
+  </div>
+  <div class="deals-grid" id="dealProducts">
+    <!-- Populated by JS -->
+  </div>
+</div>
+
+<!-- ━━━ FEATURED PRODUCTS GRID ━━━ -->
+<div style="margin:20px 10%; background:#fff; border:1px solid var(--fk-border)">
+    <div class="section-header">
+        <h3 style="font-size:20px;font-weight:700">Top Deals on Electronics</h3>
+        <a href="/products.html" style="color:var(--fk-blue);font-weight:700;font-size:13px">VIEW ALL</a>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(4, 1fr); padding:20px; gap:20px" id="featuredProducts">
+        <!-- Populated by JS -->
+    </div>
+</div>
+
+<!-- ━━━ TRUST BADGES ━━━ -->
+<div style="margin:40px 10%; display:flex; justify-content:space-between; text-align:center; background:#fff; padding:30px; border:1px solid var(--fk-border)">
+    <div><i class="fas fa-users fa-2x" style="color:var(--fk-blue)"></i><p style="margin-top:10px;font-weight:700">2 Crore+ Customers</p></div>
+    <div><i class="fas fa-undo fa-2x" style="color:var(--fk-blue)"></i><p style="margin-top:10px;font-weight:700">7-Day Easy Return</p></div>
+    <div><i class="fas fa-lock fa-2x" style="color:var(--fk-blue)"></i><p style="margin-top:10px;font-weight:700">100% Secure Payment</p></div>
+    <div><i class="fas fa-truck fa-2x" style="color:var(--fk-blue)"></i><p style="margin-top:10px;font-weight:700">Free Delivery ₹999+</p></div>
+</div>
+
+<!-- ━━━ FOOTER ━━━ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+        <h4>ABOUT</h4>
+        <p>Contact Us</p><p>About Us</p><p>Careers</p><p>Press</p>
+    </div>
+    <div class="footer-col">
+        <h4>HELP</h4>
+        <p>Payments</p><p>Shipping</p><p>Returns</p><p>FAQ</p>
+    </div>
+    <div class="footer-col">
+        <h4>POLICY</h4>
+        <p>Return Policy</p><p>Terms of Use</p><p>Security</p><p>Privacy</p>
+    </div>
+    <div class="footer-col">
+        <h4>SOCIAL</h4>
+        <p>Facebook</p><p>Twitter</p><p>YouTube</p><p>Instagram</p>
+    </div>
+    <div class="footer-col">
+        <h4>APP DOWNLOAD</h4>
+        <img src="https://rukminim2.flixcart.com/www/800/800/promos/10/03/2017/0122247b-1d70-4e5a-8b89-a9a3b2b4e5a7.png?q=90" width="120">
+    </div>
+  </div>
+  <div style="border-top:1px solid #454d5e; padding-top:20px; text-align:center; font-size:12px; color:#878787">
+    © 2026 TechMart. All rights reserved. | <i class="fab fa-cc-visa"></i> <i class="fab fa-cc-mastercard"></i> <i class="fab fa-cc-paypal"></i>
+  </div>
+</footer>
+
+<script src="/js/shared.js"></script>
+<script src="/js/image-fix.js"></script>
+<script src="/js/home.js"></script>
+</body>
+</html>

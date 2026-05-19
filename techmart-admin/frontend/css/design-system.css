@@ -1,0 +1,11 @@
+/* Generic Design System Styles */
+:root {
+  --primary: #2874f0;
+  --secondary: #fb641b;
+  --success: #388e3c;
+  --bg-gray: #f1f3f6;
+}
+.shadow-sm { box-shadow: 0 1px 2px 0 rgba(0,0,0,0.1); }
+.rounded-3 { border-radius: 8px !important; }
+.smaller { font-size: 13px; }
+.fw-bold { font-weight: 700 !important; }

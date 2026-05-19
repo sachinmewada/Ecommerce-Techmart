@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechMart Admin - Customer Management</title>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3081/3081986.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/design-system.css">
+    <script src="js/router.js"></script>
+    <script src="js/auth-guard.js"></script>
+    <link rel="stylesheet" href="/css/flipkart-theme.css">
+    <script src="/js/image-fix.js" defer></script>
+</head>
+<body class="dots-pattern">
+
+    <!-- Redesigned Navbar -->
+    <nav class="navbar-fixed">
+        <div class="d-flex align-items-center w-100">
+            <a href="dashboard.html" class="d-flex align-items-center text-decoration-none me-4" style="width: calc(var(--sidebar-width) - 1.5rem);">
+                <div class="bg-blue-500 rounded p-1 me-2" style="width:32px; height:32px; display:flex; align-items:center; justify-content:center;">
+                    <i class="fas fa-users text-white"></i>
+                </div>
+                <span class="fs-5 fw-bold text-white mb-0">TechMart <span class="badge badge-info ms-2 fs-small" style="font-size: 10px;">ADMIN</span></span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="sidebar-fixed">
+        <div class="px-3 mb-4 admin-info">
+            <div class="card bg-navy-800 border-border p-3">
+                <div class="d-flex align-items-center">
+                    <div class="rounded-circle bg-blue-glow border-border me-3" style="width:42px; height:42px; border:1px solid var(--blue-500); display:flex; align-items:center; justify-content:center;">
+                        <i class="fas fa-user-shield text-blue-400"></i>
+                    </div>
+                    <div>
+                        <p class="text-white fw-bold mb-0 small admin-name">Admin User</p>
+                        <span class="badge badge-info admin-role" style="font-size: 9px; padding: 2px 6px;">ADMIN</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="px-2">
+            <a href="dashboard.html" class="sidebar-link">
+                <i class="fas fa-th-large"></i> <span>Dashboard</span>
+            </a>
+            <a href="products.html" class="sidebar-link">
+                <i class="fas fa-box"></i> <span>Products</span>
+            </a>
+            <a href="orders.html" class="sidebar-link">
+                <i class="fas fa-shopping-cart"></i> <span>Orders</span>
+            </a>
+            <a href="inventory.html" class="sidebar-link">
+                <i class="fas fa-layer-group"></i> <span>Inventory</span>
+            </a>
+            <a href="customers.html" class="sidebar-link active">
+                <i class="fas fa-users"></i> <span>Customers</span>
+            </a>
+            <a href="reports.html" class="sidebar-link">
+                <i class="fas fa-chart-bar"></i> <span>Reports</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-wrapper">
+        <div class="mb-4">
+            <h1 class="h3 fw-bold text-white mb-1">Customer Relationship Management</h1>
+            <p class="text-secondary small mb-0">Manage user accounts, roles, and operational status.</p>
+        </div>
+
+        <div class="card p-0 overflow-hidden">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle mb-0" style="--bs-table-bg: transparent;">
+                    <thead class="text-secondary small text-uppercase bg-navy-900">
+                        <tr>
+                            <th class="ps-4">User</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Joined Date</th>
+                            <th class="pe-4 text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customersTableBody">
+                        <tr><td colspan="7" class="text-center py-5"><div class="spinner-border text-blue-500"></div></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui-core.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const customers = await window.fetchAPI('/customer/admin/all');
+                const tbody = document.getElementById('customersTableBody');
+                tbody.innerHTML = '';
+                
+                customers.forEach(c => {
+                    const date = new Date(c.created_at).toLocaleDateString();
+                    tbody.insertAdjacentHTML('beforeend', `
+                        <tr class="table-row align-middle border-bottom border-border">
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="avatar-circle">${c.name.charAt(0)}</div>
+                                    <span class="text-white fw-bold">${c.name}</span>
+                                </div>
+                            </td>
+                            <td class="text-secondary">${c.email}</td>
+                            <td class="text-secondary">${c.phone || 'N/A'}</td>
+                            <td><span class="badge ${c.role === 'admin' ? 'bg-blue-glow text-blue-400' : 'bg-navy-800 text-secondary'}">${c.role.toUpperCase()}</span></td>
+                            <td><span class="badge ${c.is_active ? 'bg-success' : 'bg-danger'}">${c.is_active ? 'Active' : 'Inactive'}</span></td>
+                            <td class="text-secondary small">${date}</td>
+                            <td class="pe-4 text-end">
+                                <button class="btn btn-sm btn-secondary">Manage</button>
+                            </td>
+                        </tr>
+                    `);
+                });
+            } catch (err) {
+                window.showToast(err.message, 'error');
+            }
+        });
+    </script>
+</body>
+</html>

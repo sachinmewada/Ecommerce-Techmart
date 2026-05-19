@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Order | TechMart Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/order-tracking.css">
+    <link rel="stylesheet" href="css/auth-modal.css">
+    <link rel="stylesheet" href="css/ai-chat.css">
+    <link rel="stylesheet" href="/css/flipkart-theme.css">
+    <script src="/js/image-fix.js" defer></script>
+</head>
+<body class="bg-gray-100">
+
+    <div id="navbar-placeholder"></div>
+
+    <main class="container py-4">
+        <div class="bg-white shadow-sm rounded-3 p-4">
+            <div class="row align-items-center border-bottom pb-4 mb-4">
+                <div class="col-md-6">
+                    <h5 class="fw-bold text-dark mb-1" id="orderIdHeader">Order ID: Loading...</h5>
+                    <p class="text-muted smaller mb-0">Estimated Delivery: Tomorrow</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <button class="btn btn-outline-primary btn-sm"><i class="fas fa-file-download me-2"></i>Download Invoice</button>
+                </div>
+            </div>
+
+            <div class="tracking-stepper-horizontal mb-5">
+                <div class="step-item-h active" id="step-Pending">
+                    <div class="step-circle"></div>
+                    <div class="step-label">Ordered</div>
+                </div>
+                <div class="step-item-h" id="step-Packed">
+                    <div class="step-circle"></div>
+                    <div class="step-label">Packed</div>
+                </div>
+                <div class="step-item-h" id="step-Shipped">
+                    <div class="step-circle"></div>
+                    <div class="step-label">Shipped</div>
+                </div>
+                <div class="step-item-h" id="step-Delivered">
+                    <div class="step-circle"></div>
+                    <div class="step-label">Delivered</div>
+                </div>
+            </div>
+
+            <div id="trackedItems"></div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/shared-ui.js"></script>
+    <script src="js/auth-modal.js"></script>
+    <script src="js/ai-chat.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/order-tracking.js"></script>
+</body>
+</html>

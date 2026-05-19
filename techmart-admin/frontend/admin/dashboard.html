@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="/js/auth-guard.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechMart Admin — Dashboard</title>
+  <link rel="stylesheet" href="/css/modern-tech.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --admin-sidebar: #004d54; /* Deep Oceanic */
+      --admin-bg: #f8fafc;
+      --admin-card: #ffffff;
+    }
+    body { display: flex; background: var(--admin-bg); }
+    
+    /* SIDEBAR */
+    .sidebar {
+      width: 260px;
+      height: 100vh;
+      background: var(--admin-sidebar);
+      color: #fff;
+      padding: 30px 0;
+      position: sticky;
+      top: 0;
+    }
+    .sidebar-brand { padding: 0 30px 40px; font-size: 24px; font-weight: 800; color: #83c5be; }
+    .nav-item {
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+    .nav-item:hover, .nav-item.active { background: rgba(255,255,255,0.1); color: #fff; border-left: 4px solid var(--fk-coral); }
+    
+    /* MAIN CONTENT */
+    .main-content { flex: 1; padding: 40px; overflow-y: auto; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+    
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 40px; }
+    .stat-card { background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); border: 1px solid #e2e8f0; }
+    .stat-val { font-size: 28px; font-weight: 800; margin: 10px 0; color: var(--fk-blue); }
+    
+    .table-container { background: #fff; border-radius: 12px; padding: 24px; border: 1px solid #e2e8f0; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; padding: 12px; font-size: 12px; text-transform: uppercase; color: #64748b; border-bottom: 1px solid #f1f5f9; }
+    td { padding: 16px 12px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+    .status-badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-brand"><i class="fas fa-bolt"></i> TechMart</div>
+  <div class="nav-item active" onclick="window.location='/admin/dashboard.html'">
+    <i class="fas fa-chart-line"></i> Dashboard
+  </div>
+  <div class="nav-item" onclick="window.location='/admin/products.html'">
+    <i class="fas fa-box"></i> Products
+  </div>
+  <div class="nav-item" onclick="window.location='/admin/orders.html'">
+    <i class="fas fa-shopping-bag"></i> Orders
+  </div>
+  <div class="nav-item" onclick="window.location='/admin/customers.html'">
+    <i class="fas fa-users"></i> Customers
+  </div>
+  <div class="nav-item" style="margin-top:auto" onclick="logout()">
+    <i class="fas fa-sign-out-alt"></i> Logout
+  </div>
+</aside>
+
+<main class="main-content">
+  <div class="header">
+    <h1 style="font-size: 24px; font-weight: 800;">Dashboard Overview</h1>
+    <div style="display:flex; align-items:center; gap:20px">
+        <span style="color:#64748b" id="currentDate">Oct 24, 2026</span>
+        <i class="fas fa-bell fa-lg" style="color:#64748b"></i>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+        <p style="color:#64748b; font-size:14px">Total Revenue</p>
+        <p class="stat-val">₹12.4L</p>
+        <span style="color:var(--fk-green); font-size:12px"><i class="fas fa-arrow-up"></i> 12% vs last month</span>
+    </div>
+    <div class="stat-card">
+        <p style="color:#64748b; font-size:14px">Total Orders</p>
+        <p class="stat-val">1,452</p>
+        <span style="color:var(--fk-green); font-size:12px"><i class="fas fa-arrow-up"></i> 8% vs last month</span>
+    </div>
+    <div class="stat-card">
+        <p style="color:#64748b; font-size:14px">New Customers</p>
+        <p class="stat-val">342</p>
+        <span style="color:#ef4444; font-size:12px"><i class="fas fa-arrow-down"></i> 3% vs last month</span>
+    </div>
+    <div class="stat-card">
+        <p style="color:#64748b; font-size:14px">Stock Alerts</p>
+        <p class="stat-val" style="color:var(--fk-coral)">12 Items</p>
+        <span style="color:#64748b; font-size:12px">Require attention</span>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <h3 style="margin-bottom:20px; font-size:18px">Recent Orders</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody id="recentOrdersTable">
+            <!-- Populated by JS -->
+        </tbody>
+    </table>
+  </div>
+</main>
+
+<script src="/js/auth.js"></script>
+<script>
+    document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' });
+    
+    async function loadDashboardData() {
+        // Fetch real summary and orders
+        try {
+            const res = await fetch('/api/orders?limit=5', {
+                headers: { 'Authorization': `Bearer ${localStorage.getItem('accessToken')}` }
+            });
+            const orders = await res.json();
+            
+            const table = document.getElementById('recentOrdersTable');
+            table.innerHTML = orders.map(o => `
+                <tr>
+                    <td style="font-weight:700">#TM-${o.order_id}</td>
+                    <td>${o.customer_name || 'Guest User'}</td>
+                    <td>₹${o.total_amount?.toLocaleString() || '0'}</td>
+                    <td><span class="status-badge" style="background:#dcfce7; color:#166534">Completed</span></td>
+                    <td>${new Date(o.created_at).toLocaleDateString()}</td>
+                </tr>
+            `).join('');
+        } catch(e) { console.error(e); }
+    }
+    
+    document.addEventListener('DOMContentLoaded', loadDashboardData);
+</script>
+</body>
+</html>

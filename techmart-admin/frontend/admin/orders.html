@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="/js/auth-guard.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Order Management</title>
+  <link rel="stylesheet" href="/css/modern-tech.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body { display: flex; background: #f8fafc; min-height: 100vh; }
+    .sidebar { width: 260px; background: #004d54; color: #fff; padding: 30px 0; position: sticky; top: 0; height: 100vh; }
+    .nav-item { padding: 15px 30px; display: flex; align-items: center; gap: 15px; cursor: pointer; color: #cbd5e1; }
+    .nav-item:hover, .nav-item.active { background: rgba(255,255,255,0.1); color: #fff; border-left: 4px solid var(--fk-coral); }
+    .main-content { flex: 1; padding: 40px; }
+    .table-container { background: #fff; border-radius: 12px; padding: 24px; border: 1px solid #e2e8f0; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; padding: 12px; font-size: 12px; text-transform: uppercase; color: #64748b; border-bottom: 1px solid #f1f5f9; }
+    td { padding: 16px 12px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+    .status-select { border: 1px solid #e2e8f0; padding: 4px 8px; border-radius: 4px; outline: none; }
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div style="padding: 0 30px 40px; font-size: 24px; font-weight: 800; color: #83c5be;">TechMart</div>
+  <div class="nav-item" onclick="window.location='/admin/dashboard.html'"><i class="fas fa-chart-line"></i> Dashboard</div>
+  <div class="nav-item" onclick="window.location='/admin/products.html'"><i class="fas fa-box"></i> Products</div>
+  <div class="nav-item active"><i class="fas fa-shopping-bag"></i> Orders</div>
+  <div class="nav-item" onclick="window.location='/admin/customers.html'"><i class="fas fa-users"></i> Customers</div>
+</aside>
+
+<main class="main-content">
+  <div class="header" style="margin-bottom:40px">
+    <h1>Order Management</h1>
+  </div>
+
+  <div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Total Amount</th>
+                <th>Current Status</th>
+                <th>Update Status</th>
+            </tr>
+        </thead>
+        <tbody id="adminOrdersTable">
+            <!-- Injected -->
+        </tbody>
+    </table>
+  </div>
+</main>
+
+<script>
+    async function loadOrders() {
+        try {
+            const res = await fetch('/api/orders', {
+                headers: { 'Authorization': `Bearer ${localStorage.getItem('accessToken')}` }
+            });
+            const orders = await res.json();
+            const table = document.getElementById('adminOrdersTable');
+            
+            table.innerHTML = orders.map(o => `
+                <tr>
+                    <td style="font-weight:700">#TM-${o.order_id}</td>
+                    <td>${o.customer_name || 'Guest User'}</td>
+                    <td>₹${o.total_amount?.toLocaleString() || '0'}</td>
+                    <td><span id="status-${o.order_id}" style="font-weight:700; color:var(--fk-blue)">${o.status}</span></td>
+                    <td>
+                        <select class="status-select" onchange="updateStatus(${o.order_id}, this.value)">
+                            <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                            <option value="Processing" ${o.status === 'Processing' ? 'selected' : ''}>Processing</option>
+                            <option value="Shipped" ${o.status === 'Shipped' ? 'selected' : ''}>Shipped</option>
+                            <option value="Delivered" ${o.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                        </select>
+                    </td>
+                </tr>
+            `).join('');
+        } catch(e) { console.error(e); }
+    }
+
+    async function updateStatus(id, status) {
+        try {
+            const res = await fetch(`/api/orders/${id}/status`, {
+                method: 'PUT',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
+                },
+                body: JSON.stringify({ status })
+            });
+            if (res.ok) {
+                document.getElementById(`status-${id}`).textContent = status;
+                alert('Order status updated successfully!');
+            }
+        } catch (err) { console.error(err); }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadOrders);
+</script>
+</body>
+</html>

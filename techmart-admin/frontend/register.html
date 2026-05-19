@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechMart — Sign Up</title>
+  <link rel="stylesheet" href="/css/modern-tech.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .login-container { display: flex; width: 850px; height: 520px; margin: 50px auto; background: #fff; box-shadow: 0 15px 35px rgba(0,0,0,0.1); border-radius: 4px; overflow: hidden; }
+    .login-left { width: 40%; background: var(--fk-blue); padding: 40px 32px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+    .login-right { flex: 1; padding: 40px 48px; display: flex; flex-direction: column; }
+    .input-group { position: relative; margin-bottom: 20px; }
+    .input-group input { width: 100%; padding: 10px 0; border: none; border-bottom: 1px solid #e0e0e0; outline: none; font-size: 14px; }
+    .input-group label { position: absolute; top: 10px; left: 0; color: #878787; transition: 0.2s ease all; pointer-events: none; }
+    .input-group input:focus ~ label, .input-group input:valid ~ label { top: -12px; font-size: 12px; color: var(--fk-blue); }
+    .submit-btn { background: var(--fk-coral); color: #fff; border: none; height: 48px; border-radius: 2px; font-weight: 600; font-size: 15px; cursor: pointer; margin-top: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+    .login-link { text-align: center; margin-top: auto; padding-bottom: 20px; font-size: 14px; color: var(--fk-blue); font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body style="background: #f1f3f6;">
+
+<nav class="navbar-sticky" style="padding: 0 10%; justify-content: flex-start;">
+  <div class="logo" onclick="window.location='/'"><i class="fas fa-bolt"></i> Tech<span>Mart</span></div>
+</nav>
+
+<div class="login-container">
+  <div class="login-left">
+    <div>
+        <h2 style="font-size: 28px; margin-bottom: 16px;">Looks like you're new here!</h2>
+        <p style="font-size: 18px; line-height: 1.5; color: #dbedef;">Sign up with your mobile number to get started</p>
+    </div>
+    <img src="https://static-assets-web.flixcart.com/fk-p-linchpin-web/fk-cp-zion/img/login_img_c4a81e.png" width="100%" style="opacity: 0.8;">
+  </div>
+  
+  <div class="login-right">
+    <div class="input-group">
+      <input type="text" id="regName" required>
+      <label>Full Name</label>
+    </div>
+    <div class="input-group">
+      <input type="email" id="regEmail" required>
+      <label>Email Address</label>
+    </div>
+    <div class="input-group">
+      <input type="password" id="regPassword" required>
+      <label>Create Password</label>
+    </div>
+    
+    <p style="font-size: 12px; color: #878787;">By continuing, you agree to TechMart's <span style="color:var(--fk-blue)">Terms of Use</span> and <span style="color:var(--fk-blue)">Privacy Policy</span>.</p>
+    
+    <button class="submit-btn" onclick="handleRegister()">CONTINUE</button>
+    <button style="background: #fff; color: var(--fk-blue); border: 1px solid #e0e0e0; height: 48px; border-radius: 2px; font-weight: 600; cursor: pointer; margin-top: 16px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);" onclick="window.location='/login.html'">Existing User? Log in</button>
+  </div>
+</div>
+
+<script src="/js/shared.js"></script>
+<script src="/js/auth.js?v=2"></script>
+</body>
+</html>

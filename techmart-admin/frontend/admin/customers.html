@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="/js/auth-guard.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Customer Management</title>
+  <link rel="stylesheet" href="/css/modern-tech.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body { display: flex; background: #f8fafc; min-height: 100vh; }
+    .sidebar { width: 260px; background: #004d54; color: #fff; padding: 30px 0; position: sticky; top: 0; height: 100vh; }
+    .nav-item { padding: 15px 30px; display: flex; align-items: center; gap: 15px; cursor: pointer; color: #cbd5e1; }
+    .nav-item:hover, .nav-item.active { background: rgba(255,255,255,0.1); color: #fff; border-left: 4px solid var(--fk-coral); }
+    .main-content { flex: 1; padding: 40px; }
+    .table-container { background: #fff; border-radius: 12px; padding: 24px; border: 1px solid #e2e8f0; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; padding: 12px; font-size: 12px; text-transform: uppercase; color: #64748b; border-bottom: 1px solid #f1f5f9; }
+    td { padding: 16px 12px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div style="padding: 0 30px 40px; font-size: 24px; font-weight: 800; color: #83c5be;">TechMart</div>
+  <div class="nav-item" onclick="window.location='/admin/dashboard.html'"><i class="fas fa-chart-line"></i> Dashboard</div>
+  <div class="nav-item" onclick="window.location='/admin/products.html'"><i class="fas fa-box"></i> Products</div>
+  <div class="nav-item" onclick="window.location='/admin/orders.html'"><i class="fas fa-shopping-bag"></i> Orders</div>
+  <div class="nav-item active"><i class="fas fa-users"></i> Customers</div>
+</aside>
+
+<main class="main-content">
+  <div class="header" style="margin-bottom:40px">
+    <h1>Customer Management</h1>
+  </div>
+
+  <div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Customer Name</th>
+                <th>Email Address</th>
+                <th>Total Orders</th>
+                <th>Joined Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="customerTableBody">
+            <!-- Populated by JS -->
+        </tbody>
+    </table>
+  </div>
+</main>
+
+<script>
+    async function loadCustomers() {
+        try {
+            const res = await fetch('/api/customer/admin/all', {
+                headers: { 'Authorization': `Bearer ${localStorage.getItem('accessToken')}` }
+            });
+            const customers = await res.json();
+            const table = document.getElementById('customerTableBody');
+            
+            table.innerHTML = customers.map(c => `
+                <tr>
+                    <td style="font-weight:700">${c.name}</td>
+                    <td>${c.email}</td>
+                    <td>${c.order_count || 0}</td>
+                    <td>${new Date(c.created_at).toLocaleDateString()}</td>
+                    <td><span style="color:var(--fk-green); font-weight:700">Active</span></td>
+                </tr>
+            `).join('');
+        } catch(e) { 
+            console.error(e);
+            // Fallback for demo
+            document.getElementById('customerTableBody').innerHTML = `
+                <tr><td style="font-weight:700">Test User</td><td>test@example.com</td><td>2</td><td>24/10/2026</td><td>Active</td></tr>
+            `;
+        }
+    }
+    document.addEventListener('DOMContentLoaded', loadCustomers);
+</script>
+</body>
+</html>

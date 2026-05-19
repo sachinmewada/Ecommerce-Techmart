@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechMart — All Products</title>
+  <link rel="stylesheet" href="/css/modern-tech.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .products-layout { display: flex; margin: 10px 10%; gap: 16px; }
+    .filter-sidebar { width: 280px; background: #fff; border: 1px solid var(--fk-border); padding: 16px; height: fit-content; position: sticky; top: 74px; }
+    .filter-section { border-bottom: 1px solid #f0f0f0; padding: 16px 0; }
+    .filter-title { font-size: 13px; font-weight: 700; text-transform: uppercase; margin-bottom: 12px; color: var(--fk-text); }
+    .filter-label { display: block; font-size: 14px; margin-bottom: 8px; cursor: pointer; }
+    .product-list-container { flex: 1; background: #fff; border: 1px solid var(--fk-border); padding: 16px; }
+    .breadcrumb { font-size: 12px; color: #878787; margin-bottom: 10px; }
+    .results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  </style>
+</head>
+<body>
+
+<!-- ━━━ TOP BAR ━━━ -->
+<div class="top-bar">
+  <div>Get App | <i class="fas fa-qrcode"></i></div>
+  <div class="marquee"><marquee>Free delivery on orders ₹999+ | New User? Get 10% OFF — Code: NEW10</marquee></div>
+  <div>Sell on TechMart</div>
+</div>
+
+<!-- ━━━ MAIN NAVBAR ━━━ -->
+<nav class="navbar-sticky">
+  <div class="logo" onclick="window.location='/'">
+    <i class="fas fa-bolt"></i> Tech<span>Mart</span>
+  </div>
+  <div class="search-container">
+    <input type="text" id="globalSearch" placeholder="Search for products, brands and more">
+    <div class="search-icon"><i class="fa fa-search"></i></div>
+  </div>
+  <div class="nav-btns">
+    <button class="login-btn" onclick="openLoginModal()">Login</button>
+    <div class="nav-link" onclick="window.location='/cart.html'">
+      <i class="fas fa-shopping-cart"></i> Cart
+      <span class="cart-badge" id="cartCount">0</span>
+    </div>
+  </div>
+</nav>
+
+<div class="products-layout">
+  <!-- FILTER SIDEBAR -->
+  <aside class="filter-sidebar">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f0f0f0; padding-bottom:12px">
+        <h3 style="font-size:18px">Filters</h3>
+        <span style="color:var(--fk-blue); font-size:12px; font-weight:700; cursor:pointer" onclick="clearFilters()">CLEAR ALL</span>
+    </div>
+    
+    <div class="filter-section">
+        <p class="filter-title">Category</p>
+        <label class="filter-label"><input type="checkbox" onchange="toggleFilter('cat', 'Smartphones')"> Smartphones</label>
+        <label class="filter-label"><input type="checkbox" onchange="toggleFilter('cat', 'Laptops')"> Laptops</label>
+        <label class="filter-label"><input type="checkbox" onchange="toggleFilter('cat', 'TVs')"> Televisions</label>
+        <label class="filter-label"><input type="checkbox" onchange="toggleFilter('cat', 'Cameras')"> Cameras</label>
+    </div>
+
+    <div class="filter-section">
+        <p class="filter-title">Price Range</p>
+        <input type="range" min="0" max="200000" step="5000" style="width:100%; accent-color:var(--fk-blue)" onchange="updatePrice(this.value)">
+        <div style="display:flex; justify-content:space-between; font-size:12px; margin-top:8px">
+            <span>₹0</span><span>₹2,00,000+</span>
+        </div>
+    </div>
+  </aside>
+
+  <!-- PRODUCT LIST -->
+  <main class="product-list-container">
+    <div class="breadcrumb" id="breadcrumb">Home > Electronics</div>
+    <h2 style="font-size:18px; margin-bottom:16px" id="pageTitle">Electronics <span style="color:#878787; font-size:13px; font-weight:400" id="resultCount">(0 results)</span></h2>
+    
+    <div class="results-grid" id="productGrid">
+        <!-- Products will be injected here -->
+    </div>
+  </main>
+</div>
+
+<!-- ━━━ FOOTER ━━━ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><h4>ABOUT</h4><p>Contact Us</p><p>About Us</p></div>
+    <div class="footer-col"><h4>HELP</h4><p>Payments</p><p>Shipping</p></div>
+    <div class="footer-col"><h4>POLICY</h4><p>Return Policy</p><p>Security</p></div>
+    <div class="footer-col"><h4>SOCIAL</h4><p>Facebook</p><p>Twitter</p></div>
+    <div class="footer-col"><h4>APP</h4><img src="https://rukminim2.flixcart.com/www/800/800/promos/10/03/2017/0122247b-1d70-4e5a-8b89-a9a3b2b4e5a7.png?q=90" width="100"></div>
+  </div>
+</footer>
+
+<script src="/js/image-fix.js"></script>
+<script src="/js/products.js"></script>
+</body>
+</html>

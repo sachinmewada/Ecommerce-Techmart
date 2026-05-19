@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechMart Admin - Reports & Analytics</title>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3081/3081986.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/design-system.css">
+    <script src="js/router.js"></script>
+    <script src="js/auth-guard.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/css/flipkart-theme.css">
+    <script src="/js/image-fix.js" defer></script>
+</head>
+<body class="dots-pattern">
+
+    <!-- Redesigned Navbar -->
+    <nav class="navbar-fixed">
+        <div class="d-flex align-items-center w-100">
+            <a href="dashboard.html" class="d-flex align-items-center text-decoration-none me-4" style="width: calc(var(--sidebar-width) - 1.5rem);">
+                <div class="bg-blue-500 rounded p-1 me-2" style="width:32px; height:32px; display:flex; align-items:center; justify-content:center;">
+                    <i class="fas fa-chart-line text-white"></i>
+                </div>
+                <span class="fs-5 fw-bold text-white mb-0">TechMart <span class="badge badge-info ms-2 fs-small" style="font-size: 10px;">PRO</span></span>
+            </a>
+            <div class="ms-auto d-flex align-items-center gap-3">
+                <div class="date-pill-group">
+                    <button class="date-pill active" onclick="updateAnalytics('30')">Last 30 Days</button>
+                    <button class="date-pill" onclick="updateAnalytics('7')">7 Days</button>
+                    <button class="date-pill" onclick="updateAnalytics('1')">Today</button>
+                </div>
+                <div class="vr mx-2 bg-border" style="height: 24px;"></div>
+                <button class="btn btn-secondary btn-sm px-3" onclick="exportExcel()"><i class="fas fa-file-export me-2"></i>Export Report</button>
+                <div class="dropdown ms-2">
+                    <div class="d-flex align-items-center gap-2 cursor-pointer" id="adminDropdown" data-bs-toggle="dropdown">
+                        <div class="rounded-circle bg-navy-800 d-flex align-items-center justify-content-center border-border" style="width: 36px; height: 36px; border: 1px solid var(--border);">
+                            <i class="fas fa-user-shield text-blue-400"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="sidebar-fixed">
+        <div class="px-3 mb-4 admin-info">
+            <div class="card bg-navy-800 border-border p-3">
+                <div class="d-flex align-items-center">
+                    <div class="rounded-circle bg-blue-glow border-border me-3" style="width:42px; height:42px; border:1px solid var(--blue-500); display:flex; align-items:center; justify-content:center;">
+                        <i class="fas fa-user-shield text-blue-400"></i>
+                    </div>
+                    <div>
+                        <p class="text-white fw-bold mb-0 small admin-name">Admin User</p>
+                        <span class="badge badge-info admin-role" style="font-size: 9px; padding: 2px 6px;">ADMIN</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="px-2">
+            <a href="dashboard.html" class="sidebar-link">
+                <i class="fas fa-th-large"></i> <span>Dashboard</span>
+            </a>
+            <a href="products.html" class="sidebar-link">
+                <i class="fas fa-box"></i> <span>Products</span>
+            </a>
+            <a href="orders.html" class="sidebar-link">
+                <i class="fas fa-shopping-cart"></i> <span>Orders</span>
+            </a>
+            <a href="inventory.html" class="sidebar-link">
+                <i class="fas fa-layer-group"></i> <span>Inventory</span>
+            </a>
+            <a href="customers.html" class="sidebar-link">
+                <i class="fas fa-users"></i> <span>Customers</span>
+            </a>
+            <a href="reports.html" class="sidebar-link active">
+                <i class="fas fa-chart-bar"></i> <span>Reports</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-wrapper">
+        <div class="mb-4 d-flex justify-content-between align-items-end">
+            <div>
+                <h1 class="h3 fw-bold text-white mb-1">Business Intelligence</h1>
+                <p class="text-secondary small mb-0">Deep dive into sales velocity and operational performance metrics.</p>
+            </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-3">
+                <div class="card kpi-metric-card p-4">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-secondary small fw-bold text-uppercase">Revenue</span>
+                        <span id="trendRevenue" class="trend-badge">--</span>
+                    </div>
+                    <h2 class="text-white fw-bold mb-0" id="valRevenue">$0</h2>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card kpi-metric-card p-4">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-secondary small fw-bold text-uppercase">Orders</span>
+                        <span id="trendOrders" class="trend-badge">--</span>
+                    </div>
+                    <h2 class="text-white fw-bold mb-0" id="valOrders">0</h2>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card kpi-metric-card p-4">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-secondary small fw-bold text-uppercase">Avg. Order Value</span>
+                        <span id="trendAOV" class="trend-badge">--</span>
+                    </div>
+                    <h2 class="text-white fw-bold mb-0" id="valAOV">$0</h2>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card kpi-metric-card p-4">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-secondary small fw-bold text-uppercase">Conversion Rate</span>
+                        <span id="trendConv" class="trend-badge">--</span>
+                    </div>
+                    <h2 class="text-white fw-bold mb-0" id="valConv">0%</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="row g-4 mb-4">
+            <div class="col-lg-8">
+                <div class="card h-100 p-4">
+                    <h6 class="text-white fw-bold mb-4">Revenue Velocity</h6>
+                    <div class="chart-canvas-wrapper" style="height: 300px;">
+                        <canvas id="chartRevenue"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card h-100 p-4">
+                    <h6 class="text-white fw-bold mb-4">Revenue by Category</h6>
+                    <div class="chart-canvas-wrapper" style="height: 300px;">
+                        <canvas id="chartCategory"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card p-4 h-100">
+                    <h6 class="text-white fw-bold mb-4">Top Selling Products</h6>
+                    <div class="chart-canvas-wrapper" style="height: 300px;">
+                        <canvas id="chartProducts"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card p-4 h-100">
+                    <h6 class="text-white fw-bold mb-4">Order Fulfillment Funnel</h6>
+                    <div class="chart-canvas-wrapper" style="height: 300px;">
+                        <canvas id="chartFunnel"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="card p-0 overflow-hidden mb-5">
+            <div class="card-header bg-navy-900 border-border py-3 px-4 d-flex justify-content-between align-items-center">
+                <h6 class="text-white fw-bold mb-0">Recent Transactions</h6>
+                <button class="btn btn-sm btn-outline-secondary" onclick="exportExcel()">View All</button>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle mb-0" style="--bs-table-bg: transparent;">
+                    <thead class="bg-navy-950 text-secondary smaller text-uppercase">
+                        <tr>
+                            <th class="ps-4">Date</th>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Products</th>
+                            <th>Amount</th>
+                            <th class="pe-4">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableRecentTransactions">
+                        <!-- Dynamic -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui-core.js"></script>
+    <script src="js/reports.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="/js/auth-guard.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Manage Products</title>
+  <link rel="stylesheet" href="/css/modern-tech.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body { display: flex; background: #f8fafc; min-height: 100vh; }
+    .sidebar { width: 260px; background: #004d54; color: #fff; padding: 30px 0; position: sticky; top: 0; height: 100vh; }
+    .nav-item { padding: 15px 30px; display: flex; align-items: center; gap: 15px; cursor: pointer; color: #cbd5e1; }
+    .nav-item:hover, .nav-item.active { background: rgba(255,255,255,0.1); color: #fff; border-left: 4px solid var(--fk-coral); }
+    .main-content { flex: 1; padding: 40px; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+    .product-card { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; }
+    .product-img { height: 180px; width: 100%; object-fit: contain; background: #f8fafc; padding: 10px; }
+    .product-info { padding: 20px; }
+    .add-btn { background: var(--fk-blue); color: #fff; border: none; padding: 12px 24px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div style="padding: 0 30px 40px; font-size: 24px; font-weight: 800; color: #83c5be;">TechMart</div>
+  <div class="nav-item" onclick="window.location='/admin/dashboard.html'"><i class="fas fa-chart-line"></i> Dashboard</div>
+  <div class="nav-item active"><i class="fas fa-box"></i> Products</div>
+  <div class="nav-item" onclick="window.location='/admin/orders.html'"><i class="fas fa-shopping-bag"></i> Orders</div>
+  <div class="nav-item" onclick="window.location='/admin/customers.html'"><i class="fas fa-users"></i> Customers</div>
+</aside>
+
+<main class="main-content">
+  <div class="header">
+    <h1>Inventory Management</h1>
+    <button class="add-btn"><i class="fas fa-plus"></i> ADD PRODUCT</button>
+  </div>
+
+  <div class="product-grid" id="adminProductGrid">
+    <!-- Products Injected by JS -->
+  </div>
+</main>
+
+<script>
+    async function loadProducts() {
+        try {
+            const res = await fetch('/api/products?limit=20');
+            const products = await res.json();
+            const grid = document.getElementById('adminProductGrid');
+            
+            grid.innerHTML = products.map(p => `
+                <div class="product-card">
+                    <img src="${p.image || p.images?.[0]}" class="product-img">
+                    <div class="product-info">
+                        <h4 style="font-size:16px; margin-bottom:10px">${p.name}</h4>
+                        <div style="display:flex; justify-content:space-between; align-items:center">
+                            <span style="font-weight:800; color:var(--fk-blue)">₹${p.price.toLocaleString()}</span>
+                            <span style="font-size:12px; color:#64748b">Stock: ${p.stock_quantity || 10}</span>
+                        </div>
+                        <div style="margin-top:20px; display:flex; gap:10px">
+                            <button style="flex:1; padding:8px; border:1px solid #e2e8f0; background:#fff; cursor:pointer">Edit</button>
+                            <button style="flex:1; padding:8px; background:#fee2e2; color:#ef4444; border:none; cursor:pointer">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        } catch(e) { console.error(e); }
+    }
+    document.addEventListener('DOMContentLoaded', loadProducts);
+</script>
+</body>
+</html>

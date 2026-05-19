@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechMart Admin - Order Stream</title>
+    <!-- SEO & Metadata -->
+    <meta name="description" content="Track and fulfill customer orders in real-time. Full lifecycle visibility from payment to delivery.">
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3081/3081986.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/design-system.css">
+    <script src="js/router.js"></script>
+    <script src="js/auth-guard.js"></script>
+    <style>
+        .cursor-pointer { cursor: pointer; }
+        .row-hover:hover { background-color: rgba(13, 110, 253, 0.03) !important; }
+    </style>
+    <link rel="stylesheet" href="/css/flipkart-theme.css">
+    <script src="/js/image-fix.js" defer></script>
+</head>
+<body>
+
+    <!-- Backdrop for side panel -->
+    <div class="side-panel-backdrop" id="panelBackdrop"></div>
+
+    <!-- Redesigned Navbar (Matches Dashboard/Products) -->
+    <nav class="navbar-fixed">
+        <div class="d-flex align-items-center w-100">
+            <a href="dashboard.html" class="d-flex align-items-center text-decoration-none me-4" style="width: calc(var(--sidebar-width) - 1.5rem);">
+                <div class="bg-blue-500 rounded p-1 me-2" style="width:32px; height:32px; display:flex; align-items:center; justify-content:center;">
+                    <i class="fas fa-shopping-cart text-white small"></i>
+                </div>
+                <span class="fs-5 fw-bold text-white mb-0">TechMart <span class="badge badge-info ms-2 fs-small" style="font-size: 10px;">ADMIN</span></span>
+            </a>
+            <div class="search-container d-none d-md-block ms-4">
+                <i class="fas fa-search"></i>
+                <input type="text" class="search-input" id="globalOrderSearch" placeholder="Search Order ID, Customer, or Product...">
+            </div>
+            <div class="ms-auto d-flex align-items-center gap-3">
+                <button class="btn btn-secondary btn-sm px-3" onclick="exportOrders()"><i class="fas fa-download me-2"></i>Export CSV</button>
+                <div class="vr mx-2 bg-border" style="height: 24px;"></div>
+                <div class="dropdown">
+                    <div class="d-flex align-items-center gap-2 cursor-pointer" id="adminDropdown" data-bs-toggle="dropdown">
+                        <div class="rounded-circle bg-navy-800 d-flex align-items-center justify-content-center border-border" style="width: 36px; height: 36px; border: 1px solid var(--border);">
+                            <i class="fas fa-user-tie text-blue-400"></i>
+                        </div>
+                    </div>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark bg-navy-900 border-border">
+                        <li><a class="dropdown-item py-2 logoutBtn" href="#"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar (Matches Dashboard/Products) -->
+    <aside class="sidebar-fixed">
+        <div class="px-3 mb-4 admin-info">
+            <div class="card bg-navy-800 border-border p-3">
+                <div class="d-flex align-items-center">
+                    <div class="rounded-circle bg-blue-glow border-border me-3" style="width:42px; height:42px; border:1px solid var(--blue-500); display:flex; align-items:center; justify-content:center;">
+                        <i class="fas fa-user-shield text-blue-400"></i>
+                    </div>
+                    <div>
+                        <p class="text-white fw-bold mb-0 small admin-name">Sachin S.</p>
+                        <span class="badge badge-info admin-role" style="font-size: 9px; padding: 2px 6px;">SUPER ADMIN</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="px-2">
+            <a href="dashboard.html" class="sidebar-link">
+                <i class="fas fa-th-large"></i> <span>Dashboard</span>
+            </a>
+            <a href="products.html" class="sidebar-link">
+                <i class="fas fa-box"></i> <span>Products</span>
+            </a>
+            <a href="orders.html" class="sidebar-link active">
+                <i class="fas fa-shopping-cart"></i> <span>Orders</span>
+            </a>
+            <a href="inventory.html" class="sidebar-link">
+                <i class="fas fa-layer-group"></i> <span>Inventory</span>
+            </a>
+            <a href="customers.html" class="sidebar-link">
+                <i class="fas fa-users"></i> <span>Customers</span>
+            </a>
+            <a href="reports.html" class="sidebar-link">
+                <i class="fas fa-chart-bar"></i> <span>Reports</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-wrapper">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <h1 class="h3 fw-bold text-white mb-1">Orders Management</h1>
+                <p class="text-secondary small mb-0">Track lifecycle events and fulfill customer requirements</p>
+            </div>
+            
+            <!-- Date Filter & Search UI -->
+            <div class="d-flex gap-2 align-items-center">
+                <div class="input-group input-group-sm border-border rounded overflow-hidden" style="width: 320px;">
+                    <span class="input-group-text bg-navy-900 border-0 text-secondary smaller">FROM</span>
+                    <input type="date" class="form-control bg-navy-950 border-0 text-white smaller" id="dateFrom">
+                    <span class="input-group-text bg-navy-900 border-0 text-secondary smaller">TO</span>
+                    <input type="date" class="form-control bg-navy-950 border-0 text-white smaller" id="dateTo">
+                </div>
+                <button class="btn btn-sm btn-secondary" onclick="applyFilters()"><i class="fas fa-filter"></i></button>
+            </div>
+        </div>
+
+        <!-- Status Pill Tabs -->
+        <div class="status-tabs mb-4" id="statusTabs">
+            <button class="status-tab active" data-status="All">All Orders</button>
+            <button class="status-tab" data-status="Pending">Pending</button>
+            <button class="status-tab" data-status="Processing">Processing</button>
+            <button class="status-tab" data-status="Shipped">Shipped</button>
+            <button class="status-tab" data-status="Delivered">Delivered</button>
+            <button class="status-tab" data-status="Cancelled">Cancelled</button>
+        </div>
+
+        <!-- Orders Table Card -->
+        <div class="card p-0 overflow-hidden">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle mb-0" style="--bs-table-bg: transparent;">
+                    <thead class="text-secondary small text-uppercase bg-navy-900">
+                        <tr>
+                            <th class="ps-4" style="width: 40px;"><input type="checkbox" class="form-check-input" id="selectAllOrders"></th>
+                            <th style="width: 140px;">Order ID</th>
+                            <th>Customer</th>
+                            <th>Items & Total</th>
+                            <th>Payment</th>
+                            <th>Status Badge</th>
+                            <th>Order Date</th>
+                            <th class="pe-4 text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody">
+                        <!-- JS Dynamic injection -->
+                        <tr><td colspan="8" class="text-center py-5"><div class="spinner-border text-blue-500"></div></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bulk Action Bar -->
+    <div id="bulkActionBar" class="bulk-actions-bar">
+        <span class="text-white fw-bold"><span id="selectedOrderCount">0</span> orders selected</span>
+        <div class="vr bg-border" style="height: 20px;"></div>
+        <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-primary px-4" onclick="openBulkStatusModal()"><i class="fas fa-sync-alt me-2"></i>Update Status</button>
+            <button class="btn btn-sm btn-outline-danger px-3" onclick="bulkDeleteOrders()"><i class="fas fa-trash"></i></button>
+        </div>
+        <button class="btn-close btn-close-white ms-2" onclick="clearOrderSelection()"></button>
+    </div>
+
+    <!-- Right-side sliding detail panel -->
+    <div class="side-panel" id="orderSidePanel">
+        <div class="p-4 border-bottom border-border d-flex justify-content-between align-items-center bg-navy-950">
+            <div>
+                <h5 class="text-white fw-bold mb-0" id="panelOrderId">Order #TM-00000</h5>
+                <span class="text-blue-400 smaller fw-bold" id="panelOrderDate">April 22, 2026</span>
+            </div>
+            <button class="btn-close btn-close-white" onclick="closeSidePanel()"></button>
+        </div>
+        
+        <div class="flex-grow-1 overflow-auto p-4">
+            <!-- Order Timeline -->
+            <div class="timeline-stepper" id="orderTimeline">
+                <div class="timeline-step" id="step-Pending">
+                    <div class="step-dot"><i class="fas fa-clock"></i></div>
+                    <span class="step-label">Placed</span>
+                </div>
+                <div class="timeline-step" id="step-Processing">
+                    <div class="step-dot"><i class="fas fa-sync"></i></div>
+                    <span class="step-label">Process</span>
+                </div>
+                <div class="timeline-step" id="step-Shipped">
+                    <div class="step-dot"><i class="fas fa-truck"></i></div>
+                    <span class="step-label">Shipped</span>
+                </div>
+                <div class="timeline-step" id="step-Delivered">
+                    <div class="step-dot"><i class="fas fa-check-double"></i></div>
+                    <span class="step-label">Delivered</span>
+                </div>
+            </div>
+
+            <!-- Customer Info -->
+            <div class="card bg-navy-800 border-border p-3 mb-4">
+                <h6 class="text-secondary small fw-bold text-uppercase mb-3 border-bottom border-border pb-2">Customer Context</h6>
+                <div class="d-flex align-items-center mb-3">
+                    <div class="avatar-circle me-3 fs-5" id="panelCustomerAvatar" style="width: 50px; height: 50px;">JD</div>
+                    <div>
+                        <p class="text-white fw-bold mb-0" id="panelCustomerName">John Doe</p>
+                        <p class="text-secondary mb-0 smaller" id="panelCustomerEmail">john@example.com</p>
+                    </div>
+                </div>
+                <div class="d-flex gap-3">
+                    <button class="btn btn-sm btn-secondary w-100 py-1"><i class="fas fa-envelope me-2"></i>Email</button>
+                    <button class="btn btn-sm btn-secondary w-100 py-1"><i class="fas fa-phone me-2"></i>Call</button>
+                </div>
+            </div>
+
+            <!-- Items List -->
+            <div class="mb-4">
+                <h6 class="text-secondary small fw-bold text-uppercase mb-3">Line Items</h6>
+                <div id="panelItemList" class="d-flex flex-column gap-3">
+                    <!-- Dynamic Items -->
+                </div>
+            </div>
+
+            <!-- Payment Summary -->
+            <div class="card bg-navy-950 border-border p-3 mb-4">
+                <h6 class="text-secondary small fw-bold text-uppercase mb-3">Payment Matrix</h6>
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-secondary">Subtotal</span>
+                    <span class="text-white fw-bold" id="sumSubtotal">₹0.00</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-secondary">GST (18%)</span>
+                    <span class="text-white fw-bold" id="sumGST">₹0.00</span>
+                </div>
+                <div class="d-flex justify-content-between mb-3 border-bottom border-border pb-2">
+                    <span class="text-secondary">Delivery</span>
+                    <span class="text-green-500 fw-bold">FREE</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span class="text-white fw-bold">GRAND TOTAL</span>
+                    <span class="text-orange-400 fs-5 fw-bold" id="sumGrand">₹0.00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-4 border-top border-border bg-navy-950">
+            <div class="mb-3">
+                <label class="form-label text-secondary small fw-bold text-uppercase">Escalate Lifecycle State</label>
+                <div class="input-group">
+                    <select class="input-field py-2" id="nextStatusSelect">
+                        <option value="">Choose next state...</option>
+                        <option value="Processing">Enter Processing</option>
+                        <option value="Shipped">Mark as Shipped</option>
+                        <option value="Delivered">Mark as Delivered</option>
+                        <option value="Cancelled">Cancel Order</option>
+                    </select>
+                    <button class="btn btn-primary px-3" onclick="updateCurrentOrderStatus()" id="updateStatusBtn">Update</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bulk Update Modal -->
+    <div class="modal fade" id="bulkStatusModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-panel border-0 shadow-lg">
+                <div class="modal-header border-bottom border-border">
+                    <h5 class="modal-title text-white">Bulk Lifecycle Escalation</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 text-center">
+                    <i class="fas fa-layer-group fa-3x text-blue-400 mb-3"></i>
+                    <p class="text-white fs-5 mb-1">Update <span id="bulkCountSpan" class="fw-bold text-orange-400">0</span> Orders</p>
+                    <p class="text-secondary small mb-4">Set the target fulfillment state for selected shipments</p>
+                    <select class="input-field mb-3" id="bulkStatusInput">
+                        <option value="Processing">Processing</option>
+                        <option value="Shipped">Shipped</option>
+                        <option value="Delivered">Delivered</option>
+                    </select>
+                    <div class="alert alert-warning py-2 mb-0 border-0 bg-orange-glow text-orange-400 smaller">
+                        <i class="fas fa-exclamation-triangle me-2"></i> This will trigger notifications and inventory flips globally.
+                    </div>
+                </div>
+                <div class="modal-footer border-top border-border">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Abort</button>
+                    <button class="btn btn-primary px-5" onclick="executeBulkStatusUpdate()">Execute Update</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui-core.js"></script>
+    <script src="js/orders.js"></script>
+</body>
+</html>
