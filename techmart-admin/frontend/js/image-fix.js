@@ -8,6 +8,7 @@ const ImageFix = {
     // ✅ Real product fallback images per category (100% Reliable Unsplash)
     fallbacks: {
         "smartphones":  "/api/proxy-image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1511707171634-5f897ff02aa9%3Fq%3D80%26w%3D800",
+        "mobiles":      "/api/proxy-image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1511707171634-5f897ff02aa9%3Fq%3D80%26w%3D800",
         "laptops":      "/api/proxy-image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1496181133206-80ce9b88a853%3Fq%3D80%26w%3D800",
         "tvs":          "/api/proxy-image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1593640408182-31c70c8268f5%3Fq%3D80%26w%3D800",
         "headphones":   "/api/proxy-image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1505740420928-5e560c06d30e%3Fq%3D80%26w%3D800",

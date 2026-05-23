@@ -46,25 +46,26 @@
 
 <div class="products-layout">
   <!-- FILTER SIDEBAR -->
-  <aside class="filter-sidebar">
-    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f0f0f0; padding-bottom:12px">
-        <h3 style="font-size:18px">Filters</h3>
-        <span style="color:var(--fk-blue); font-size:12px; font-weight:700; cursor:pointer" onclick="clearFilters()">CLEAR ALL</span>
+  <aside class="filter-sidebar" id="filterSidebar">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f0f0f0; padding-bottom:12px; cursor:pointer" onclick="toggleMobileFilters()">
+        <h3 style="font-size:18px"><i class="fas fa-filter" style="font-size:14px; margin-right:6px"></i>Filters <span id="mobileFilterToggleText" style="display:none; font-size:12px; font-weight:normal; color:var(--fk-blue)">(Tap to expand)</span></h3>
+        <span style="color:var(--fk-blue); font-size:12px; font-weight:700; cursor:pointer" onclick="event.stopPropagation(); clearFilters()">CLEAR ALL</span>
     </div>
     
-    <div class="filter-section">
-        <p class="filter-title">Category</p>
-        <label class="filter-label"><input type="checkbox" onchange="toggleFilter('cat', 'Smartphones')"> Smartphones</label>
-        <label class="filter-label"><input type="checkbox" onchange="toggleFilter('cat', 'Laptops')"> Laptops</label>
-        <label class="filter-label"><input type="checkbox" onchange="toggleFilter('cat', 'TVs')"> Televisions</label>
-        <label class="filter-label"><input type="checkbox" onchange="toggleFilter('cat', 'Cameras')"> Cameras</label>
-    </div>
+    <div class="filter-section-wrapper">
+        <div class="filter-section">
+            <p class="filter-title">Category</p>
+            <div id="categoryFilters">
+                <!-- Populated dynamically by products.js -->
+            </div>
+        </div>
 
-    <div class="filter-section">
-        <p class="filter-title">Price Range</p>
-        <input type="range" min="0" max="200000" step="5000" style="width:100%; accent-color:var(--fk-blue)" onchange="updatePrice(this.value)">
-        <div style="display:flex; justify-content:space-between; font-size:12px; margin-top:8px">
-            <span>₹0</span><span>₹2,00,000+</span>
+        <div class="filter-section">
+            <p class="filter-title">Price Range</p>
+            <input type="range" min="0" max="200000" step="5000" style="width:100%; accent-color:var(--fk-blue)" onchange="updatePrice(this.value)">
+            <div style="display:flex; justify-content:space-between; font-size:12px; margin-top:8px">
+                <span>₹0</span><span>₹2,00,000+</span>
+            </div>
         </div>
     </div>
   </aside>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechMart — AI Smart Budget Planner</title>
+  
+  <!-- SEO & Metadata -->
+  <meta name="description" content="Use TechMart's intelligent AI budget planner to build your custom tech bundles under budget.">
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3081/3081986.png">
+
+  <!-- Style Sheets -->
+  <link rel="stylesheet" href="/css/modern-tech.css">
+  <link rel="stylesheet" href="/css/budget-planner.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ━━━ TOP BAR ━━━ -->
+<div class="top-bar">
+  <div><a href="/" style="color:inherit">Get App</a> | <i class="fas fa-qrcode"></i></div>
+  <div class="marquee">
+    <marquee scrollamount="5">Free delivery on orders ₹999+ | New User? Get 10% OFF — Code: <span style="color:#fff;font-weight:700">NEW10</span></marquee>
+  </div>
+  <div><a href="/seller" style="color:inherit">Sell on TechMart</a></div>
+</div>
+
+<!-- ━━━ MAIN NAVBAR ━━━ -->
+<nav class="navbar-sticky">
+  <div class="logo" onclick="window.location='/'">
+    <i class="fas fa-bolt"></i> Tech<span>Mart</span>
+  </div>
+  
+  <div class="search-container">
+    <input type="text" id="globalSearch" placeholder="Search for products, brands and more">
+    <div class="search-icon"><i class="fa fa-search"></i></div>
+  </div>
+  
+  <div class="nav-btns">
+    <button class="login-btn" onclick="openLoginModal ? openLoginModal() : window.location.href='/profile.html'">Login</button>
+    <a href="/wishlist.html" class="nav-link">Wishlist</a>
+    <div class="nav-link" onclick="window.location='/cart.html'">
+      <i class="fas fa-shopping-cart"></i> Cart
+      <span class="cart-badge" id="cartCount">0</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ━━━ MAIN CONTENT ━━━ -->
+<div class="planner-container">
+    
+    <!-- Header Banner -->
+    <header class="planner-header">
+        <h1><i class="fas fa-robot"></i> TechMart AI Budget Planner</h1>
+        <p>Distribute your shopping budget intelligently across categories, let our AI find the best product match combination, and build your perfect tech setup with one click.</p>
+    </header>
+
+    <!-- Setup Card -->
+    <section class="setup-card">
+        <div class="setup-grid">
+            
+            <!-- Left: Budget Input & Presets -->
+            <div class="slider-container">
+                <label class="form-label">1. Set Your Total Budget</label>
+                <div class="budget-val-display" id="budgetValueDisplay">₹50,000</div>
+                <input type="range" 
+                       id="budgetSlider" 
+                       class="budget-slider" 
+                       min="5000" 
+                       max="200000" 
+                       step="5000" 
+                       value="50000">
+                <div class="preset-btns">
+                    <button class="preset-btn" data-value="15000" onclick="BudgetPlanner.setPreset(15000)">₹15K</button>
+                    <button class="preset-btn" data-value="30000" onclick="BudgetPlanner.setPreset(30000)">₹30K</button>
+                    <button class="preset-btn active" data-value="50000" onclick="BudgetPlanner.setPreset(50000)">₹50K</button>
+                    <button class="preset-btn" data-value="100000" onclick="BudgetPlanner.setPreset(100000)">₹100K</button>
+                    <button class="preset-btn" data-value="150000" onclick="BudgetPlanner.setPreset(150000)">₹150K</button>
+                </div>
+            </div>
+
+            <!-- Right: Setup Archetype -->
+            <div>
+                <label class="form-label">2. Select Setup Focus Archetype</label>
+                <div class="archetype-grid">
+                    <div class="archetype-card active" data-type="gaming" onclick="BudgetPlanner.setArchetype('gaming')">
+                        <div class="archetype-icon"><i class="fas fa-gamepad"></i></div>
+                        <div class="archetype-info">
+                            <h5>Gaming Rig</h5>
+                            <p>Prioritizes performance gear</p>
+                        </div>
+                    </div>
+                    <div class="archetype-card" data-type="student" onclick="BudgetPlanner.setArchetype('student')">
+                        <div class="archetype-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <div class="archetype-info">
+                            <h5>Student Life</h5>
+                            <p>Balances portability & utility</p>
+                        </div>
+                    </div>
+                    <div class="archetype-card" data-type="office" onclick="BudgetPlanner.setArchetype('office')">
+                        <div class="archetype-icon"><i class="fas fa-briefcase"></i></div>
+                        <div class="archetype-info">
+                            <h5>Office / Coding</h5>
+                            <p>Optimized for productivity</p>
+                        </div>
+                    </div>
+                    <div class="archetype-card" data-type="smarthome" onclick="BudgetPlanner.setArchetype('smarthome')">
+                        <div class="archetype-icon"><i class="fas fa-home"></i></div>
+                        <div class="archetype-info">
+                            <h5>Smart Home</h5>
+                            <p>Focuses on automated devices</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Category Checklist Selection -->
+        <div style="margin-top: 25px; border-top: 1px solid var(--fk-border); padding-top: 20px;">
+            <label class="form-label" style="margin-bottom: 8px;">3. Fine-Tune Category Inclusion</label>
+            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                <label style="display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 14px; cursor: pointer;">
+                    <input type="checkbox" value="Mobiles" checked onclick="BudgetPlanner.toggleCategory(this)" style="width: 16px; height: 16px; accent-color: var(--fk-blue);">
+                    Mobiles
+                </label>
+                <label style="display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 14px; cursor: pointer;">
+                    <input type="checkbox" value="Electronics" checked onclick="BudgetPlanner.toggleCategory(this)" style="width: 16px; height: 16px; accent-color: var(--fk-blue);">
+                    Electronics
+                </label>
+                <label style="display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 14px; cursor: pointer;">
+                    <input type="checkbox" value="Appliances" checked onclick="BudgetPlanner.toggleCategory(this)" style="width: 16px; height: 16px; accent-color: var(--fk-blue);">
+                    Appliances
+                </label>
+                <label style="display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 14px; cursor: pointer;">
+                    <input type="checkbox" value="Home & Kitchen" onclick="BudgetPlanner.toggleCategory(this)" style="width: 16px; height: 16px; accent-color: var(--fk-blue);">
+                    Home & Kitchen
+                </label>
+                <label style="display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 14px; cursor: pointer;">
+                    <input type="checkbox" value="Fashion" onclick="BudgetPlanner.toggleCategory(this)" style="width: 16px; height: 16px; accent-color: var(--fk-blue);">
+                    Fashion
+                </label>
+                <label style="display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 14px; cursor: pointer;">
+                    <input type="checkbox" value="Beauty & Toys" onclick="BudgetPlanner.toggleCategory(this)" style="width: 16px; height: 16px; accent-color: var(--fk-blue);">
+                    Beauty & Toys
+                </label>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Allocation Sliders Card -->
+    <section class="allocation-card">
+        <label class="form-label" style="border-bottom: 1px solid var(--fk-border); padding-bottom: 10px; margin-bottom: 20px;">4. Adjust AI Budget Allocation Splits</label>
+        <div class="allocation-grid" id="allocationSlidersGrid">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- Recommended Products Section -->
+    <section>
+        <div class="results-header">
+            <h2>AI Optimized Recommendations Bundle</h2>
+        </div>
+        
+        <div id="recommendationsContainer">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- AI Advice Box -->
+    <section class="ai-tips-container">
+        <div class="ai-tips-icon"><i class="fas fa-robot"></i></div>
+        <div class="ai-tips-content" id="aiTipsContent">
+            <h4>TechMart AI Tip</h4>
+            <p>Select your criteria above to load smart optimization suggestions based on your budget limit.</p>
+        </div>
+    </section>
+
+    <!-- Spacing before floating bottom bar -->
+    <div class="planner-bottom-spacer"></div>
+
+</div>
+
+<!-- Floating Bottom Summary Bar -->
+<div class="summary-bar">
+    <div class="summary-info">
+        <div class="summary-stat">
+            <h6>Total Selected</h6>
+            <p id="summaryCount">0 Items</p>
+        </div>
+        <div class="summary-stat">
+            <h6>Bundle Cost</h6>
+            <p class="total-val" id="summaryCost">₹0</p>
+        </div>
+        <div class="summary-stat">
+            <h6>Total Savings</h6>
+            <p class="saving-val" id="summarySavings">₹0</p>
+        </div>
+    </div>
+    <button class="btn-bundle-cart" onclick="BudgetPlanner.addBundleToCart()">
+        <i class="fas fa-cart-plus"></i> ADD BUNDLE TO CART
+    </button>
+</div>
+
+<!-- ━━━ FOOTER ━━━ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+        <h4>ABOUT</h4>
+        <p>Contact Us</p><p>About Us</p><p>Careers</p>
+    </div>
+    <div class="footer-col">
+        <h4>HELP</h4>
+        <p>Payments</p><p>Shipping</p><p>Returns</p>
+    </div>
+    <div class="footer-col">
+        <h4>POLICY</h4>
+        <p>Return Policy</p><p>Terms of Use</p><p>Privacy</p>
+    </div>
+    <div class="footer-col">
+        <h4>SOCIAL</h4>
+        <p>Facebook</p><p>Twitter</p><p>YouTube</p>
+    </div>
+    <div class="footer-col">
+        <h4>APP DOWNLOAD</h4>
+        <img src="https://rukminim2.flixcart.com/www/800/800/promos/10/03/2017/0122247b-1d70-4e5a-8b89-a9a3b2b4e5a7.png?q=90" width="120">
+    </div>
+  </div>
+  <div style="border-top:1px solid #454d5e; padding-top:20px; text-align:center; font-size:12px; color:#878787">
+    © 2026 TechMart. All rights reserved. | <i class="fab fa-cc-visa"></i> <i class="fab fa-cc-mastercard"></i> <i class="fab fa-cc-paypal"></i>
+  </div>
+</footer>
+
+<!-- JS Script Loads -->
+<script src="/js/shared.js"></script>
+<script src="/js/image-fix.js"></script>
+<script src="/js/budget-planner.js"></script>
+</body>
+</html>

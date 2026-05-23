@@ -19,18 +19,18 @@ router.get('/batch', productController.getProductsByIds);
 // GET /api/products/categories -> Fetch all categories
 router.get('/categories', productController.getAllCategories);
 
-// GET /api/products/:id/reviews -> Fetch product reviews mapping natively
-router.get('/:id/reviews', reviewController.getProductReviews);
-
-// POST /api/products/:id/reviews -> Add review mapping natively
-router.post('/:id/reviews', verifyToken, reviewController.addReview);
-
-// AI Search Suggestions mapping natively
+// AI Search Suggestions - MUST be before /:id to prevent 'search' being used as an ID
 router.get('/search/suggest', productController.searchSuggestions);
 
 // AI Recommendations mapping natively
 router.get('/similar/:id', productController.getSimilarProducts);
 router.get('/accessories/:categoryId', productController.getAccessories);
+
+// GET /api/products/:id/reviews -> Fetch product reviews mapping natively
+router.get('/:id/reviews', reviewController.getProductReviews);
+
+// POST /api/products/:id/reviews -> Add review mapping natively
+router.post('/:id/reviews', verifyToken, reviewController.addReview);
 
 // GET /api/products/:id -> Fetch single product
 router.get('/:id', productController.getProductById);

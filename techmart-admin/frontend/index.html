@@ -25,12 +25,14 @@
   </div>
   
   <div class="search-container">
-    <input type="text" id="globalSearch" placeholder="Search for products, brands and more">
-    <div class="search-icon"><i class="fa fa-search"></i></div>
+    <input type="text" id="globalSearch" placeholder="Search for products, brands and more" onkeydown="if(event.key==='Enter') doSearch()">
+    <div class="search-icon" onclick="doSearch()" style="cursor:pointer"><i class="fa fa-search"></i></div>
+    <div id="searchDropdown" class="search-dropdown d-none"></div>
   </div>
   
   <div class="nav-btns">
     <button class="login-btn" onclick="openLoginModal()">Login</button>
+    <a href="/budget-planner.html" class="nav-link" style="color:var(--fk-blue); font-weight:700;"><i class="fas fa-robot"></i> AI Planner</a>
     <span class="nav-link">Become a Seller</span>
     <div class="nav-link">
       More <i class="fas fa-chevron-down" style="font-size:10px"></i>
@@ -45,26 +47,31 @@
 <!-- ━━━ CATEGORY NAV BAR ━━━ -->
 <div class="cat-nav-strip">
   <div class="cat-nav-item active" onclick="filterCat('all')">For You</div>
-  <div class="cat-nav-item" onclick="filterCat('Electronics')">Electronics</div>
-  <div class="cat-nav-item" onclick="filterCat('Smartphones')">Mobiles</div>
-  <div class="cat-nav-item" onclick="filterCat('Laptops')">Laptops</div>
-  <div class="cat-nav-item" onclick="filterCat('TVs')">TVs</div>
-  <div class="cat-nav-item" onclick="filterCat('Cameras')">Cameras</div>
-  <div class="cat-nav-item" onclick="filterCat('Headphones')">Accessories</div>
-  <div class="cat-nav-item" onclick="filterCat('Smart Home')">Smart Home</div>
-  <div class="cat-nav-item" onclick="filterCat('Gaming')">Gaming</div>
-  <div class="cat-nav-item" style="color:var(--fk-coral)">Offers</div>
+  <div class="cat-nav-item" onclick="filterCat('Mobiles')"><i class="fas fa-mobile-alt"></i> Mobiles</div>
+  <div class="cat-nav-item" onclick="filterCat('Laptops')"><i class="fas fa-laptop"></i> Laptops</div>
+  <div class="cat-nav-item" onclick="filterCat('Electronics')"><i class="fas fa-headphones"></i> Electronics</div>
+  <div class="cat-nav-item" onclick="filterCat('Appliances')"><i class="fas fa-tv"></i> Appliances</div>
+  <div class="cat-nav-item" onclick="filterCat('Gaming')"><i class="fas fa-gamepad"></i> Gaming</div>
+  <div class="cat-nav-item" onclick="filterCat('Cameras')"><i class="fas fa-camera"></i> Cameras</div>
+  <div class="cat-nav-item" onclick="filterCat('Smart Home')"><i class="fas fa-home"></i> Smart Home</div>
+  <div class="cat-nav-item" onclick="filterCat('Fashion')"><i class="fas fa-tshirt"></i> Fashion</div>
+  <div class="cat-nav-item" onclick="filterCat('Home & Kitchen')"><i class="fas fa-utensils"></i> Home</div>
+  <div class="cat-nav-item" onclick="window.location.href='/budget-planner.html'" style="color:var(--fk-blue);font-weight:700"><i class="fas fa-robot"></i> AI Planner</div>
+  <div class="cat-nav-item" style="color:var(--fk-coral)"><i class="fas fa-tags"></i> Offers</div>
 </div>
 
 <!-- ━━━ HERO SECTION ━━━ -->
 <div class="hero-container">
   <div class="hero-sidebar">
-    <div class="sidebar-item" onclick="filterCat('Smartphones')">Mobiles <i class="fas fa-chevron-right"></i></div>
-    <div class="sidebar-item" onclick="filterCat('Laptops')">Laptops <i class="fas fa-chevron-right"></i></div>
-    <div class="sidebar-item" onclick="filterCat('TVs')">Televisions <i class="fas fa-chevron-right"></i></div>
-    <div class="sidebar-item" onclick="filterCat('Gaming')">Gaming <i class="fas fa-chevron-right"></i></div>
-    <div class="sidebar-item" onclick="filterCat('Cameras')">Cameras <i class="fas fa-chevron-right"></i></div>
-    <div class="sidebar-item" onclick="filterCat('Headphones')">Audio <i class="fas fa-chevron-right"></i></div>
+    <div class="sidebar-item" onclick="filterCat('Mobiles')"><i class="fas fa-mobile-alt"></i> Mobiles <i class="fas fa-chevron-right"></i></div>
+    <div class="sidebar-item" onclick="filterCat('Laptops')"><i class="fas fa-laptop"></i> Laptops <i class="fas fa-chevron-right"></i></div>
+    <div class="sidebar-item" onclick="filterCat('Appliances')"><i class="fas fa-tv"></i> Televisions <i class="fas fa-chevron-right"></i></div>
+    <div class="sidebar-item" onclick="filterCat('Gaming')"><i class="fas fa-gamepad"></i> Gaming <i class="fas fa-chevron-right"></i></div>
+    <div class="sidebar-item" onclick="filterCat('Cameras')"><i class="fas fa-camera"></i> Cameras <i class="fas fa-chevron-right"></i></div>
+    <div class="sidebar-item" onclick="filterCat('Electronics')"><i class="fas fa-headphones"></i> Audio <i class="fas fa-chevron-right"></i></div>
+    <div class="sidebar-item" onclick="filterCat('Smart Home')"><i class="fas fa-home"></i> Smart Home <i class="fas fa-chevron-right"></i></div>
+    <div class="sidebar-item" onclick="filterCat('Fashion')"><i class="fas fa-tshirt"></i> Fashion <i class="fas fa-chevron-right"></i></div>
+    <div class="sidebar-item" onclick="window.location.href='/budget-planner.html'" style="color:var(--fk-blue);font-weight:700;border-top:1px dashed var(--fk-border)">AI Budget Planner <i class="fas fa-robot"></i></div>
   </div>
 
   <div class="hero-slider" id="mainSlider">
@@ -80,7 +87,7 @@
   </div>
 
   <div class="hero-ads">
-    <div class="ad-card" onclick="window.location='/products.html?cat=Smartphones'">
+    <div class="ad-card" onclick="window.location='/products.html?cat=Mobiles'">
         <p style="font-size:12px;font-weight:700">New Launch</p>
         <h6 style="margin:5px 0">iPhone 16 Pro</h6>
         <img src="/api/proxy-image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1511707171634-5f897ff02aa9%3Fq%3D80%26w%3D800" style="width:100%; height:120px; object-fit:contain">
@@ -108,7 +115,7 @@
 </div>
 
 <!-- ━━━ FEATURED PRODUCTS GRID ━━━ -->
-<div style="margin:20px 10%; background:#fff; border:1px solid var(--fk-border)">
+<div class="featured-section" style="background:#fff; border:1px solid var(--fk-border)">
     <div class="section-header">
         <h3 style="font-size:20px;font-weight:700">Top Deals on Electronics</h3>
         <a href="/products.html" style="color:var(--fk-blue);font-weight:700;font-size:13px">VIEW ALL</a>
@@ -119,7 +126,7 @@
 </div>
 
 <!-- ━━━ TRUST BADGES ━━━ -->
-<div style="margin:40px 10%; display:flex; justify-content:space-between; text-align:center; background:#fff; padding:30px; border:1px solid var(--fk-border)">
+<div class="trust-badges-container" style="background:#fff; border:1px solid var(--fk-border)">
     <div><i class="fas fa-users fa-2x" style="color:var(--fk-blue)"></i><p style="margin-top:10px;font-weight:700">2 Crore+ Customers</p></div>
     <div><i class="fas fa-undo fa-2x" style="color:var(--fk-blue)"></i><p style="margin-top:10px;font-weight:700">7-Day Easy Return</p></div>
     <div><i class="fas fa-lock fa-2x" style="color:var(--fk-blue)"></i><p style="margin-top:10px;font-weight:700">100% Secure Payment</p></div>
@@ -158,5 +165,6 @@
 <script src="/js/shared.js"></script>
 <script src="/js/image-fix.js"></script>
 <script src="/js/home.js"></script>
+<script src="/js/smart-search.js"></script>
 </body>
 </html>

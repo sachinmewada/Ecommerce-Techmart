@@ -68,14 +68,14 @@ const SpecAI = {
                     <h6 class="fw-bold mb-3"><i class="fas fa-check-circle text-success me-2"></i> Recommended for you</h6>
                     <div class="d-flex flex-column gap-3">
                         ${products.map((p, i) => `
-                            <div class="d-flex align-items-center gap-3 p-2 border rounded-3 position-relative cursor-pointer" onclick="window.location.href='product-detail.html?id=${p.product_id}'">
+                            <div class="d-flex align-items-center gap-3 p-2 border rounded-3 position-relative cursor-pointer" onclick="window.location.href='product-detail.html?id=${p.id}'">
                                 ${i === 0 ? '<span class="badge bg-warning position-absolute top-0 end-0 m-1">Best Match</span>' : ''}
                                 <img 
-                                    src="${p.image_url || 'https://images.unsplash.com/photo-1468495244123-6c6c332eeece?w=400&h=400&fit=crop'}" 
+                                    src="${p.image || 'https://images.unsplash.com/photo-1468495244123-6c6c332eeece?w=400&h=400&fit=crop'}" 
                                     width="50" 
                                     alt="${p.name}" 
-                                    data-category="${p.category_name || 'electronics'}" 
-                                    onerror="this.src='https://picsum.photos/100/100?random=${p.product_id}'"
+                                    data-category="${p.category || 'electronics'}" 
+                                    onerror="this.src='https://picsum.photos/100/100?random=${p.id}'"
                                 >
                                 <div>
                                     <div class="smaller fw-bold text-dark text-truncate" style="max-width: 150px;">${p.name}</div>

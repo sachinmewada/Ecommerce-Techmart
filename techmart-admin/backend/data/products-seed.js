@@ -21,8 +21,8 @@ const productsSeed = [
     description: "Samsung Galaxy S25 Ultra with Snapdragon 8 Elite, 200MP Quad Tele Camera, 6.9-inch Dynamic AMOLED 2X, integrated S Pen, and 7 years of OS updates.",
     specifications: JSON.stringify({ "Processor": "Snapdragon 8 Elite", "RAM": "12 GB", "Storage": "256 GB", "Display": "6.9-inch Dynamic AMOLED 2X", "Camera": "200MP + 50MP + 12MP + 10MP", "Battery": "5000 mAh", "OS": "Android 15" }),
     highlights: JSON.stringify(["Snapdragon 8 Elite for Galaxy", "Integrated S Pen for precision", "200MP Main Camera", "7 Years OS Updates"]),
-    image_url: "https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-s25-ultra-1.jpg",
-    images: JSON.stringify(["https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-s25-ultra-1.jpg","https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-s25-ultra-2.jpg"]),
+    image_url: "https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-s23-ultra-5g-1.jpg",
+    images: JSON.stringify(["https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-s23-ultra-5g-1.jpg","https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-s24-fe-1.jpg"]),
     seller: "Samsung India Official", warranty: "1 Year Brand Warranty"
   },
   {
@@ -81,8 +81,8 @@ const productsSeed = [
     description: "OPPO Find X8 Pro with Dimensity 9400, Hasselblad triple periscope camera, 6.78-inch 2K AMOLED, 5910mAh battery, 80W SUPERVOOC. IP69 certified.",
     specifications: JSON.stringify({ "Processor": "Dimensity 9400", "RAM": "12 GB", "Camera": "50MP Hasselblad + 50MP + 50MP", "Battery": "5910 mAh", "Charging": "80W SUPERVOOC" }),
     highlights: JSON.stringify(["Hasselblad Triple Periscope Camera", "2K AMOLED Display", "80W SUPERVOOC Charging", "IP69 Rating"]),
-    image_url: "https://fdn2.gsmarena.com/vv/pics/oppo/oppo-find-x8-pro-1.jpg",
-    images: JSON.stringify(["https://fdn2.gsmarena.com/vv/pics/oppo/oppo-find-x8-pro-1.jpg","https://fdn2.gsmarena.com/vv/pics/oppo/oppo-find-x8-pro-2.jpg"]),
+    image_url: "https://fdn2.gsmarena.com/vv/pics/oppo/oppo-find-x8-1.jpg",
+    images: JSON.stringify(["https://fdn2.gsmarena.com/vv/pics/oppo/oppo-find-x8-1.jpg"]),
     seller: "OPPO India", warranty: "1 Year Brand Warranty"
   },
   {
@@ -117,8 +117,8 @@ const productsSeed = [
     description: "Samsung Galaxy A55 5G with Exynos 1480, 6.6-inch Super AMOLED 120Hz, 50MP OIS camera, 5000mAh battery, and IP67 water resistance. 4 years OS updates.",
     specifications: JSON.stringify({ "Processor": "Exynos 1480", "RAM": "8 GB", "Camera": "50MP OIS + 12MP + 5MP", "Battery": "5000 mAh", "Display": "6.6-inch Super AMOLED 120Hz" }),
     highlights: JSON.stringify(["50MP OIS Camera", "IP67 Water Resistant", "4 Years OS Updates", "120Hz Super AMOLED"]),
-    image_url: "https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-a55-5g-1.jpg",
-    images: JSON.stringify(["https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-a55-5g-1.jpg","https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-a55-5g-2.jpg"]),
+    image_url: "https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-a55-2.jpg",
+    images: JSON.stringify(["https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-a55-2.jpg","https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-a55-1.jpg"]),
     seller: "Samsung India", warranty: "1 Year Brand Warranty"
   },
   {
@@ -141,8 +141,8 @@ const productsSeed = [
     description: "Motorola Edge 50 Ultra with Snapdragon 8s Gen 3, 6.67-inch pOLED 165Hz, 50MP OIS camera, 125W TurboPower charging, vegan leather back, and IP68 rating.",
     specifications: JSON.stringify({ "Processor": "Snapdragon 8s Gen 3", "RAM": "12 GB", "Camera": "50MP OIS + 50MP + 64MP Periscope", "Battery": "4500 mAh", "Charging": "125W TurboPower" }),
     highlights: JSON.stringify(["125W TurboPower Charging", "165Hz pOLED Display", "Periscope Telephoto Camera", "IP68 Rating"]),
-    image_url: "https://fdn2.gsmarena.com/vv/pics/motorola/motorola-edge-50-ultra-1.jpg",
-    images: JSON.stringify(["https://fdn2.gsmarena.com/vv/pics/motorola/motorola-edge-50-ultra-1.jpg","https://fdn2.gsmarena.com/vv/pics/motorola/motorola-edge-50-ultra-2.jpg"]),
+    image_url: "https://fdn2.gsmarena.com/vv/pics/motorola/motorola-edge-50-ultra-2.jpg",
+    images: JSON.stringify(["https://fdn2.gsmarena.com/vv/pics/motorola/motorola-edge-50-ultra-2.jpg"]),
     seller: "Motorola India", warranty: "1 Year Brand Warranty"
   },
 

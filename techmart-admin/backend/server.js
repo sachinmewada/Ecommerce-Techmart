@@ -34,53 +34,84 @@ app.use('/api/customer', customerRoutes);
 app.use('/api/admin', adminRoutes);
 
 // ━━━━ IMAGE PROXY ROUTE ━━━━
-app.get('/api/proxy-image', async (req, res) => {
+app.get('/api/proxy-image', (req, res) => {
     const imageUrl = req.query.url;
     if (!imageUrl) return res.status(400).send('URL is required');
-    const fallback = 'https://cdn-icons-png.flaticon.com/512/2748/2748558.png';
+    
+    const https = require('https');
+    const http = require('http');
+    
+    let parsedUrl;
     try {
-        console.log(`Proxying image: ${imageUrl}`);
-        const response = await fetch(imageUrl, {
-            headers: {
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-                'Accept': 'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8'
-            },
-            signal: AbortSignal.timeout(10000) // Increase to 10s
-        });
-
-        if (!response.ok) {
-            console.error(`Failed to fetch image: ${response.status} - ${imageUrl}`);
-            return res.redirect(fallback);
-        }
-
-        const buffer = await response.arrayBuffer();
-        const contentType = response.headers.get('content-type') || 'image/jpeg';
-        
-        res.setHeader('Content-Type', contentType);
-        res.setHeader('Cache-Control', 'public, max-age=86400');
-        res.send(Buffer.from(buffer));
+        parsedUrl = new URL(imageUrl);
     } catch (e) {
-        console.error(`Proxy Error for ${imageUrl}:`, e.message);
-        res.redirect(fallback);
+        return res.status(400).send('Invalid URL format');
     }
+
+    const client = parsedUrl.protocol === 'https:' ? https : http;
+
+    const requestOptions = {
+        hostname: parsedUrl.hostname,
+        path: parsedUrl.pathname + parsedUrl.search,
+        method: 'GET',
+        headers: {
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+            'Accept': 'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8'
+        }
+    };
+
+    const proxyReq = client.request(requestOptions, (proxyRes) => {
+        if (proxyRes.statusCode === 200) {
+            res.setHeader('Content-Type', proxyRes.headers['content-type'] || 'image/jpeg');
+            res.setHeader('Cache-Control', 'public, max-age=86400'); // Cache for 24 hours
+            proxyRes.pipe(res);
+        } else if (proxyRes.statusCode === 301 || proxyRes.statusCode === 302) {
+            // Handle redirects (useful for ASUS or other CDNs that redirect)
+            const redirectUrl = proxyRes.headers.location;
+            if (redirectUrl) {
+                let parsedRedirect;
+                try {
+                    parsedRedirect = new URL(redirectUrl);
+                } catch (e) {
+                    return res.status(500).send('Invalid redirect URL');
+                }
+                const redirClient = parsedRedirect.protocol === 'https:' ? https : http;
+                const redirOptions = {
+                    hostname: parsedRedirect.hostname,
+                    path: parsedRedirect.pathname + parsedRedirect.search,
+                    method: 'GET',
+                    headers: {
+                        'User-Agent': 'Mozilla/5.0'
+                    }
+                };
+                const redirReq = redirClient.request(redirOptions, (redirRes) => {
+                    if (redirRes.statusCode === 200) {
+                        res.setHeader('Content-Type', redirRes.headers['content-type'] || 'image/jpeg');
+                        res.setHeader('Cache-Control', 'public, max-age=86400');
+                        redirRes.pipe(res);
+                    } else {
+                        res.status(redirRes.statusCode).send('Failed to fetch redirected image');
+                    }
+                });
+                redirReq.on('error', (err) => res.status(500).send('Redirect proxy error: ' + err.message));
+                redirReq.end();
+            } else {
+                res.status(proxyRes.statusCode).send('Redirect location not specified');
+            }
+        } else {
+            res.status(proxyRes.statusCode).send('Failed to fetch image: status ' + proxyRes.statusCode);
+        }
+    });
+
+    proxyReq.on('error', (err) => {
+        res.status(500).send('Proxy error: ' + err.message);
+    });
+
+    proxyReq.end();
 });
 
 
-app.get('/api/debug', async (req, res) => {
-    const fs = require('fs');
-    try {
-        const cwd = fs.readdirSync(process.cwd());
-        const rootPath = path.join(process.cwd(), 'backend');
-        const backendDir = fs.existsSync(rootPath) ? fs.readdirSync(rootPath) : 'NOT FOUND';
-        
-        res.json({
-            cwd,
-            backendDir
-        });
-    } catch(err) {
-        res.status(500).json({ error: err.message });
-    }
-});
+
 
 app.set('io', io);
 global.io = io;

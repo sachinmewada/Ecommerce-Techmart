@@ -9,8 +9,28 @@ let currentFilters = {
 };
 
 async function initProducts() {
+    await loadCategories();
     updateUIFromFilters();
     await fetchProducts();
+}
+
+async function loadCategories() {
+    const container = document.getElementById('categoryFilters');
+    if (!container) return;
+    try {
+        const res = await fetch('/api/products/categories');
+        const categories = await res.json();
+        
+        container.innerHTML = categories.map(c => {
+            return `
+            <label class="filter-label">
+                <input type="checkbox" onchange="toggleFilter('cat', '${c.category_name}')" value="${c.category_name}"> ${c.category_name}
+            </label>
+            `;
+        }).join('');
+    } catch (e) {
+        console.error('Error loading categories:', e);
+    }
 }
 
 async function fetchProducts() {
@@ -19,7 +39,7 @@ async function fetchProducts() {
     grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 50px;"><i class="fas fa-spinner fa-spin fa-3x" style="color:var(--fk-blue)"></i></div>';
 
     try {
-        let url = `/api/products?limit=50`;
+        let url = `/api/products?limit=150`;
         if (currentFilters.cat !== 'all') url += `&category=${encodeURIComponent(currentFilters.cat)}`;
         if (currentFilters.search) url += `&search=${encodeURIComponent(currentFilters.search)}`;
         if (currentFilters.price) url += `&maxPrice=${currentFilters.price}`;
@@ -69,18 +89,23 @@ function updateUIFromFilters() {
     const title = document.getElementById('pageTitle');
     const bread = document.getElementById('breadcrumb');
     
-    title.innerHTML = `${currentFilters.cat === 'all' ? 'All Products' : currentFilters.cat} <span style="color:#878787; font-size:13px; font-weight:400" id="resultCount">(0 results)</span>`;
-    bread.textContent = `Home > ${currentFilters.cat}`;
+    const displayCat = currentFilters.cat;
+    
+    title.innerHTML = `${currentFilters.cat === 'all' ? 'All Products' : displayCat} <span style="color:#878787; font-size:13px; font-weight:400" id="resultCount">(0 results)</span>`;
+    bread.textContent = `Home > ${displayCat}`;
     
     // Sync checkboxes
-    document.querySelectorAll('.filter-label input').forEach(input => {
-        const val = input.parentNode.textContent.trim();
-        if (val === currentFilters.cat) input.checked = true;
+    document.querySelectorAll('#categoryFilters input').forEach(input => {
+        input.checked = (input.value === currentFilters.cat);
     });
 }
 
 window.toggleFilter = (type, val) => {
-    currentFilters.cat = val;
+    if (currentFilters.cat === val) {
+        currentFilters.cat = 'all';
+    } else {
+        currentFilters.cat = val;
+    }
     fetchProducts();
     updateUIFromFilters();
 };
@@ -92,9 +117,20 @@ window.updatePrice = (val) => {
 
 window.clearFilters = () => {
     currentFilters = { cat: 'all', search: '', price: 200000 };
-    document.querySelectorAll('.filter-label input').forEach(i => i.checked = false);
+    document.querySelectorAll('#categoryFilters input').forEach(i => i.checked = false);
     fetchProducts();
     updateUIFromFilters();
+};
+
+window.toggleMobileFilters = () => {
+    const sidebar = document.getElementById('filterSidebar');
+    const text = document.getElementById('mobileFilterToggleText');
+    if (sidebar) {
+        sidebar.classList.toggle('expanded');
+        if (text) {
+            text.textContent = sidebar.classList.contains('expanded') ? '(Tap to collapse)' : '(Tap to expand)';
+        }
+    }
 };
 
 document.addEventListener('DOMContentLoaded', initProducts);

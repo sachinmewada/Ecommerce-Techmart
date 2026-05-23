@@ -35,7 +35,7 @@ exports.login = async (req, res) => {
         // Sign JWT with payload mapping as requested: { userId, email, role, name }
         const token = jwt.sign(
             { userId: user.user_id, email: user.email, role: user.role, name: user.name },
-            process.env.JWT_SECRET,
+            process.env.JWT_SECRET || 'techmart_default_secret_key_123',
             { expiresIn: '24h' }
         );
 

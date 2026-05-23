@@ -8,7 +8,7 @@ const verifyToken = (req, res, next) => {
     const bearer = authHeader.split(' ');
     const token = bearer.length === 2 ? bearer[1] : authHeader;
 
-    jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
+    jwt.verify(token, process.env.JWT_SECRET || 'techmart_default_secret_key_123', (err, decoded) => {
         if (err) return res.status(401).json({ error: 'Unauthorized! Token is invalid or expired.' });
         req.user = decoded; // Contains userId and role
         next();
